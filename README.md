@@ -88,7 +88,7 @@ Selecting MKL fixes the BLAS/LAPACK backend for NumPy and SciPy. Independently c
 With the Conda environment active:
 
 ```bash
-python -m pip install TensorFox==2.5.0 pytensorlab==2025.12.0
+python -m pip install TensorFox==2.6.0 pytensorlab==2025.12.0
 python -m pip install --only-binary=pygenten pygenten==0.1.5
 python -m pip check
 ```
