@@ -50,7 +50,7 @@ In the Ubuntu terminal:
 
 ```bash
 sudo apt update
-sudo apt install -y wget build-essential cmake git gfortran \
+sudo apt install -y wget build-essential git gfortran \
     libopenblas-dev liblapack-dev time sysstat fio
 
 cd ~
@@ -72,14 +72,14 @@ If Miniforge is already installed, reuse it. There is no need to reinstall WSL o
 conda create -n tfx_env_linux -c conda-forge python=3.12 \
     numpy scipy numba scikit-learn psutil threadpoolctl pandas matplotlib \
     notebook ipython ipykernel pip \
-    "libblas=*=*_mkl" "liblapack=*=*_mkl"
+    "libblas=*=*_mkl" "liblapack=*=*_mkl" "cmake=3.31" patchelf
 
 conda activate tfx_env_linux
 ```
 
 The BLAS and LAPACK specifications select MKL-compatible Conda binaries. Do not reinstall NumPy or SciPy through `pip`, since their wheels may replace the selected backend with OpenBLAS.
 
-Python 3.12 is used for compatibility with the GenTen wheel specified below.
+Python 3.12 is used for compatibility with the GenTen wheel specified below. CMake 3.31 is selected to maintain compatibility with SPLATT's legacy build system: CMake 4.x removes compatibility with policy versions older than 3.5. The `patchelf` utility is used to configure the SPLATT executable's runtime library search path.
 
 Selecting MKL fixes the BLAS/LAPACK backend for NumPy and SciPy. Independently compiled solvers may use a different backend.
 
@@ -99,7 +99,14 @@ For experiments with a local development version of Tensor Fox, install the inte
 
 ### 5. Build and install SPLATT
 
-Skip the build step if SPLATT is already installed at `~/.local/bin/splatt`.
+With `tfx_env_linux` active, verify that CMake is provided by the Conda environment:
+
+```bash
+command -v cmake
+cmake --version
+```
+
+Skip the build step if a compatible SPLATT installation already exists at `~/.local/bin/splatt`.
 
 ```bash
 mkdir -p ~/src ~/.local
@@ -107,34 +114,58 @@ cd ~/src
 git clone https://github.com/ShadenSmith/splatt.git
 cd splatt
 git rev-parse HEAD
-./configure --prefix="$HOME/.local"
-make -j"$(nproc)"
-make install
+./configure --prefix="$HOME/.local" && make -j"$(nproc)" && make install
 ```
 
 Record the Git commit used for the build. For reproducibility, check out that same commit before rebuilding SPLATT on another machine.
 
-With `tfx_env_linux` active, make the executable available in the Conda environment:
+If a previous configuration attempt failed with CMake 4.x, remove the generated `build` directory from the SPLATT source directory and repeat the configuration and build commands using CMake 3.31.
+
+With `tfx_env_linux` active, configure the executable's runtime library search path and make it available in the Conda environment:
 
 ```bash
+patchelf --set-rpath "$CONDA_PREFIX/lib" "$HOME/.local/bin/splatt"
 ln -sf ~/.local/bin/splatt "$CONDA_PREFIX/bin/splatt"
 command -v splatt
-splatt cpd --help
-ldd "$(command -v splatt)"
+env -u LD_LIBRARY_PATH ldd "$(command -v splatt)"
+env -u LD_LIBRARY_PATH splatt cpd --help
 ```
+
+SPLATT may be linked against MKL during configuration. Setting the runtime search path allows the executable to locate the shared libraries in the Conda environment without globally modifying `LD_LIBRARY_PATH`. Check that `ldd` reports no missing libraries. If the environment is moved, update the embedded path accordingly. For an existing SPLATT installation linked against a different backend, inspect its dependencies before changing its search path.
 
 The synthetic benchmarks use the SPLATT command-line interface. The FROSTT script also requires the matching SPLATT C headers and library to compile its native worker when SPLATT is enabled. For a nonstandard installation, the script supports the `SPLATT_INCLUDE_DIR` and `SPLATT_LIBRARY` environment variables.
 
 SPLATT and GenTen may still use OpenBLAS even when NumPy/SciPy use MKL. Record the backend of each solver rather than assuming that all packages use the same numerical library.
 
-### 6. Optional: Jupyter Notebook
+### 6. Clone the benchmark repository
+
+Git is included in the system dependencies in step 2. If it is not installed, install it on Ubuntu or WSL and verify the installation:
+
+```bash
+sudo apt update
+sudo apt install -y git
+git --version
+```
+
+Clone the public benchmark repository and enter its directory:
+
+```bash
+cd ~
+git clone https://github.com/felipebottega/Sparse-Tensors-Benchmarks.git
+cd Sparse-Tensors-Benchmarks
+git rev-parse HEAD
+```
+
+No GitHub account or SSH key is required to clone the public repository over HTTPS. Record the commit hash used for the benchmarks and use the same revision when reproducing them on another machine. If the repository has already been cloned, reuse the existing directory.
+
+### 7. Optional: Jupyter Notebook
 
 The benchmark scripts run directly from the terminal and do not require Jupyter. Jupyter can still be used for interactive validation:
 
 ```bash
 conda activate tfx_env_linux
 python -m ipykernel install --user --name tfx_env_linux --display-name "CPD Benchmarks (MKL)"
-cd /path/to/benchmark/repository
+cd ~/Sparse-Tensors-Benchmarks
 jupyter notebook
 ```
 
@@ -326,7 +357,7 @@ Activate the environment and navigate to the repository directory:
 
 ```bash
 conda activate tfx_env_linux
-cd /path/to/benchmark/repository
+cd ~/Sparse-Tensors-Benchmarks
 ```
 
 For the synthetic benchmarks, set `PROFILE = 'smoke'` in the desired script to validate the complete workflow before restoring its default profile. Run the scripts directly:
@@ -372,7 +403,7 @@ Under WSL, deleting temporary files does not necessarily shrink the virtual disk
 - [ ] JIT warm-up is excluded from measured solver time where applicable.
 - [ ] Package versions, hardware, resource limits and solver settings are recorded.
 
-Record the environment alongside the benchmark outputs:
+From the benchmark repository directory, record the environment alongside the benchmark outputs:
 
 ```bash
 conda list > packages.txt
@@ -382,10 +413,11 @@ python -m pip check
 lscpu > cpu.txt
 free -h > ram.txt
 uname -a > kernel.txt
-git -C ~/src/splatt rev-parse HEAD
+git -C ~/src/splatt rev-parse HEAD > splatt-commit.txt
+git rev-parse HEAD > benchmark-commit.txt
 ```
 
-The installation commands specify the intended environment; the exported package lists and SPLATT commit identify the actual installation more precisely. Verify the environment locally before starting a full campaign.
+The installation commands specify the intended environment; the exported package lists and Git commits identify the actual installation more precisely. Verify the environment locally before starting a full campaign.
 
 ## References
 
