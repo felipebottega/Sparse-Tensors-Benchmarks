@@ -252,11 +252,11 @@ if execute_tensorfox == 1:
         ctypes.CDLL('libc.so.6').malloc_trim(0)
 
     print(f'Available RAM = {psutil.virtual_memory().available / 2**30:.3f} GiB')
-    time.sleep(120)
 
 
 # # 6. GenTen
 if execute_genten == 1:
+    time.sleep(120)
     process = psutil.Process(os.getpid())
 
     def ram():
@@ -330,15 +330,15 @@ if execute_genten == 1:
         ctypes.CDLL('libc.so.6').malloc_trim(0)
 
     print(f'Available RAM = {psutil.virtual_memory().available / 2**30:.3f} GiB')
-    time.sleep(120)
 
 
 # # 7. SPLATT
 if execute_splatt == 1:
+
     # ## 7.1. Prepare the sparse tensor
     # 
     # Prepare the text file only if needed, using bounded memory and removing empty slices as before. A persistent worker linked against SPLATT's native C API loads the tensor and builds its CSF representation once. All independent CPDs reuse this read-only representation. Input preparation and native loading/CSF construction are timed separately from the CPD trials.
-
+    time.sleep(120)
     print('\n\n=================================\nComputing CPD with SPLATT\n')
     print(f'Dimensions = {dims}')
     print(f'nnz = {nnz}')
