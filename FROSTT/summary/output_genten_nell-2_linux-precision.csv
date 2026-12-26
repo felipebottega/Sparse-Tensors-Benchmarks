@@ -1,0 +1,13 @@
+model,rank,trial,relative_error,time
+"{'tol': 1e-08, 'maxiters': 300, 'full_gram': False, 'rank_def_solver': False, 'rcond': 1e-12, 'penalty': 0.0}",50,1,0.6425378755388683,1464.4957385063171
+"{'tol': 1e-08, 'maxiters': 300, 'full_gram': False, 'rank_def_solver': False, 'rcond': 1e-12, 'penalty': 0.0}",50,2,0.6571985985249829,1640.9034540653229
+"{'tol': 1e-08, 'maxiters': 300, 'full_gram': False, 'rank_def_solver': False, 'rcond': 1e-12, 'penalty': 0.0}",50,3,0.6413183203707816,1621.202226638794
+"{'tol': 1e-08, 'maxiters': 300, 'full_gram': True, 'rank_def_solver': True, 'rcond': 1e-12, 'penalty': 0.0}",50,1,0.6410070414199682,1627.3667969703674
+"{'tol': 1e-08, 'maxiters': 300, 'full_gram': True, 'rank_def_solver': True, 'rcond': 1e-12, 'penalty': 0.0}",50,2,0.6450218671242488,1603.8531122207642
+"{'tol': 1e-08, 'maxiters': 300, 'full_gram': True, 'rank_def_solver': True, 'rcond': 1e-12, 'penalty': 0.0}",50,3,0.658899434567431,1592.6940050125122
+"{'tol': 1e-08, 'maxiters': 300, 'full_gram': True, 'rank_def_solver': True, 'rcond': 1e-08, 'penalty': 1e-08}",50,1,0.6462996802681387,1620.0963015556335
+"{'tol': 1e-08, 'maxiters': 300, 'full_gram': True, 'rank_def_solver': True, 'rcond': 1e-08, 'penalty': 1e-08}",50,2,0.6529133580681307,1606.0626337528229
+"{'tol': 1e-08, 'maxiters': 300, 'full_gram': True, 'rank_def_solver': True, 'rcond': 1e-08, 'penalty': 1e-08}",50,3,0.6467521288394816,1612.1297748088837
+"{'tol': 1e-08, 'maxiters': 300, 'full_gram': False, 'rank_def_solver': False, 'rcond': 1e-12, 'penalty': 0.0}",50,1,0.6639060714554182,1613.8279058933258
+"{'tol': 1e-08, 'maxiters': 300, 'full_gram': False, 'rank_def_solver': False, 'rcond': 1e-12, 'penalty': 0.0}",50,2,0.6521639492883974,1611.6811165809631
+"{'tol': 1e-08, 'maxiters': 300, 'full_gram': False, 'rank_def_solver': False, 'rcond': 1e-12, 'penalty': 0.0}",50,3,0.652822358149925,1607.6004674434662
