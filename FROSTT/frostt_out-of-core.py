@@ -10,6 +10,7 @@ import re
 import gc
 import sys
 import gzip
+import json
 import time
 import ctypes
 import psutil
@@ -164,7 +165,9 @@ if execute_tensorfox == 1:
     T = [data, idxs, dims]
 
 
+    norm_start = time.time()
     Tsize = tfx.sparse_norm_out_of_core(data, idxs, dims)
+    norm_time = time.time() - norm_start
     print('\n\n=================================\nComputing CPD with TENSOR FOX\n')
     print(f'norm(T) = {Tsize}\n\n')
 
@@ -193,7 +196,26 @@ if execute_tensorfox == 1:
     print('Core tensor shape =', S.shape)
     print('Compressior error =', error)
     print('Unfoldings singular values =', sigmas, '\n\n')
-
+    preparation = pd.DataFrame([{
+        'tensor': name,
+        'order': L,
+        'nnz': nnz,
+        'dimensions': json.dumps(list(dims)),
+        'threads': threads,
+        'svd_n_components': svd_n_components,
+        'tensor_norm': Tsize,
+        'norm_time': norm_time,
+        'mlsvd_time': end - start,
+        'time': norm_time + (end - start),
+        'core_shape': json.dumps(list(S.shape)),
+        'core_size_gib': S.nbytes / 2**30,
+        'compression_error': error,
+        # Preserve all returned singular values by mode; NaN denotes an unavailable value.
+        'singular_values': json.dumps([
+            [None if np.isnan(v) else float(v) for v in sigma] for sigma in sigmas
+        ]),
+    }])
+    preparation.to_csv(f'summary/preparation_tfx_{name}_{svd_n_components}_{suffix}.csv', index=False)
 
     # # 5. CPD
     results = pd.DataFrame(columns=['rank', 'trial', 'relative_error', 'time'])
@@ -382,6 +404,7 @@ if execute_splatt == 1:
             raise
 
 
+    splatt_input_reused = splatt_input.exists()
     start = time.time()
     prepare_splatt()
     splatt_file_preparation_time = time.time() - start
@@ -583,6 +606,7 @@ if execute_splatt == 1:
         print(f'SPLATT CSF dimensions = {tuple(loaded_dims)}')
         print(f'SPLATT load and CSF construction time = {splatt_load_time:.3f} seconds')
         print(f'SPLATT total one-time preparation = {splatt_file_preparation_time + splatt_load_time:.3f} seconds')
+        return tuple(loaded_dims)
 
 
     def splatt_cpd(R, verbose=False):
@@ -605,7 +629,23 @@ if execute_splatt == 1:
 
 
     atexit.register(close_splatt)
-    load_splatt()
+    splatt_active_dims = load_splatt()
+
+    preparation = pd.DataFrame([{
+        'tensor': name,
+        'order': L,
+        'nnz': nnz,
+        'dimensions': json.dumps(list(dims)),
+        'threads': threads,
+        'active_dimensions': json.dumps(list(splatt_active_dims)),
+        'empty_slices_removed': json.dumps([n - m for n, m in zip(dims, splatt_active_dims)]),
+        'input_reused': splatt_input_reused,
+        'input_file_size_gib': splatt_input.stat().st_size / 2**30,
+        'file_preparation_time': splatt_file_preparation_time,
+        'load_csf_time': splatt_load_time,
+        'time': splatt_file_preparation_time + splatt_load_time,
+    }])
+    preparation.to_csv(f'summary/preparation_splatt_{name}_{suffix}.csv', index=False)
 
     # Compute independent CPDs with fresh random seeds, using the same native CSF tensor, eight threads, a maximum of 50 iterations and the common fit tolerance. Trial times include factor initialization, CP-ALS, final fit and cleanup of the factors; they exclude the separately measured one-time loading/CSF construction and input preparation. The CSV schema is unchanged. Verbose output is disabled here.
 
