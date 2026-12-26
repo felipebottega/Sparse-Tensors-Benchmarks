@@ -111,12 +111,11 @@ class Tee:
 # Initial variables.
 name = sys.argv[1] # 'nell-2' 
 suffix = sys.argv[2] # 'linux'
-R = int(sys.argv[3]) # 50
-svd_n_components = int(sys.argv[4]) # 100
-download = int(sys.argv[5]) # 0 (no) 1 (yes)
-execute_tensorfox = int(sys.argv[6]) # 0 (no) 1 (yes)
-execute_genten = int(sys.argv[7]) # 0 (no) 1 (yes)
-execute_splatt = int(sys.argv[8]) # 0 (no) 1 (yes)
+svd_n_components = int(sys.argv[3]) # 100
+download = int(sys.argv[4]) # 0 (no) 1 (yes)
+execute_tensorfox = int(sys.argv[5]) # 0 (no) 1 (yes)
+execute_genten = int(sys.argv[6]) # 0 (no) 1 (yes)
+execute_splatt = int(sys.argv[7]) # 0 (no) 1 (yes)
 ranks = [25, 50, 75, 100, 125, 250]
 trials = 3
 fit_tol = 4e-4
@@ -283,7 +282,6 @@ if execute_genten == 1:
     print('\n\n\n\n=================================\nComputing CPD with ALS-GENTEN\n')
     print(f"Dimensions = {T.shape}")
     print(f"nnz = {T.nnz}")
-    print(f"Rank = {R}")
     print(f"Sparse arrays size = {(data.nbytes + idxs.nbytes) / 2**30:.3f} GiB")
     print(f"Values view = {T.is_values_view}")
     print(f"Subscripts view = {T.is_subs_view}")
@@ -342,7 +340,6 @@ if execute_splatt == 1:
     print('\n\n=================================\nComputing CPD with SPLATT\n')
     print(f'Dimensions = {dims}')
     print(f'nnz = {nnz}')
-    print(f'Rank = {R}\n\n')
 
      # Minimum COO memory requirement; CSF and sorting require additional RAM.
     required = nnz * (L + 1) * 8

@@ -376,10 +376,10 @@ mkdir -p summary
 ```
 
 ```text
-python frostt_out-of-core.py NAME SUFFIX R SVD_N_COMPONENTS DOWNLOAD EXECUTE_TENSORFOX EXECUTE_GENTEN EXECUTE_SPLATT
+python frostt_out-of-core.py NAME SUFFIX SVD_N_COMPONENTS DOWNLOAD EXECUTE_TENSORFOX EXECUTE_GENTEN EXECUTE_SPLATT
 ```
 
-The last four arguments are binary flags (`0` or `1`). The CPD ranks and trial count are configured inside the script. Create the output directory before running it (`mkdir -p summary`).
+The last four arguments are binary flags (`0` or `1`). The CPD ranks and trial count are configured exclusively inside the script (`ranks` and `trials`); no individual rank is passed on the command line. Create the output directory before running it (`mkdir -p summary`).
 
 Use separate result directories or archive existing results before changing hardware, numerical backends or experimental settings. Do not combine incompatible campaigns. Preserve the generated manifests and CSV files where available.
 
