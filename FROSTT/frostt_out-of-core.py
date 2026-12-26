@@ -158,6 +158,8 @@ if download == 1:
 
 # Tensor Fox.
 if execute_tensorfox == 1:
+    tfx.warmup([3, 4, 5])
+    
     # # 4. MLSVD
     data = np.load(f'{folder}/{name}_data.npy', mmap_mode='r')
     idxs = np.load(f'{folder}/{name}_idxs.npy', mmap_mode='r')
