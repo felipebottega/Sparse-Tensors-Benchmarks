@@ -1,47 +1,6 @@
 # Sparse Tensor CPD Benchmarks
 
-This repository contains reproducible benchmarks for the canonical polyadic decomposition (CPD) of sparse tensors. It compares [Tensor Fox](https://pypi.org/project/TensorFox/), [pyTensorlab](https://pypi.org/project/pytensorlab/), [GenTen](https://github.com/sandialabs/GenTen), and [SPLATT](https://github.com/ShadenSmith/splatt) in terms of approximation accuracy, execution time, memory consumption, and CPU utilization.
-
-The experiments cover synthetic sparse tensors with prescribed generating ranks, high-order tensors, collinear factor matrices, and real-world tensors from the [FROSTT](http://frostt.io/) collection. The synthetic benchmarks regenerate their inputs deterministically and use a common relative Frobenius error that accounts for all tensor entries, including implicit zeros.
-
-The recommended environment is Ubuntu 24.04 (native Linux or WSL 2), Python 3.12, and Miniforge with Intel MKL as the NumPy/SciPy BLAS and LAPACK backend.
-
-## Contents
-
-- [Benchmarks](#benchmarks)
-- [Installation](#installation)
-- [Environment verification](#environment-verification)
-- [Numerical validation](#numerical-validation)
-- [Running the benchmarks](#running-the-benchmarks)
-- [Benchmark methodology](#benchmark-methodology)
-- [Storage and memory](#storage-and-memory)
-- [Reproducibility checklist](#reproducibility-checklist)
-- [References](#references)
-
-## Benchmarks
-
-| Script | Experiment | Configurations | Trials per configuration | Solver series | Planned tasks |
-| --- | --- | ---: | ---: | ---: | ---: |
-| `benchmark_sparse_CPD_overrank.py` | Exact-rank and overrank sparse CPD | 36 | 15 | 9 | 4,860 |
-| `benchmark_sparse_CPD_overrank_fast.py` | Balanced sparse tensors of orders 3–10 | 80 | 15 | 3 | 3,600 |
-| `benchmark_sparse_CPD_swamps.py` | Collinear factors and swamps | 36 | 15 | 8 | 4,320 |
-| `frostt_out-of-core.py` | Real-world sparse tensors and out-of-core compression | User-defined | Configurable | Up to 3 | User-defined |
-
-The task counts refer to the full synthetic campaigns, not to the individual solver calls made during adaptive searches, warm-up, or retries.
-
-### Solver configurations
-
-| Solver series | Overrank | Overrank Fast | Swamps |
-| --- | :---: | :---: | :---: |
-| `tensorfox_dgn` | ✓ | — | ✓ |
-| `tensorfox_dgn_min` | ✓ | ✓ | ✓ |
-| `tensorfox_dgn_smart` | ✓ | — | ✓ |
-| `tensorfox_dgn_ttcpd` | ✓ | — | ✓ |
-| `tensorfox_dgn_out_of_core` | ✓ | — | — |
-| `pytensorlab_cpd` | ✓ | — | ✓ |
-| `pytensorlab_cpd_mlsvds` | ✓ | — | ✓ |
-| `genten_cpals` | ✓ | ✓ | ✓ |
-| `splatt_cpals` | ✓ | ✓ | ✓ |
+This repository provides scripts for reproducible benchmarks of the Canonical Polyadic Decomposition (CPD) of sparse tensors. This guide describes how to configure and validate the computational environment before running the benchmarks.
 
 ## Installation
 
@@ -74,16 +33,7 @@ To control the resources available to WSL, edit the existing configuration file:
 notepad "$env:USERPROFILE\.wslconfig"
 ```
 
-The following is an example for the original reference machine (Intel Core i7-9700, eight cores, 64 GiB RAM):
-
-```ini
-[wsl2]
-memory=56GB
-processors=8
-swap=0
-```
-
-Adjust these settings to your machine and experimental protocol. The memory setting is a WSL limit, not an exclusive reservation for Windows. Disabling swap increases the risk of out-of-memory failures.
+Configure `memory`, `processors`, and `swap` in the `[wsl2]` section according to the available hardware and the resource limits intended for the experiment. Disabling swap increases the risk of out-of-memory failures. Record these settings for reproducibility.
 
 Stop running workloads before restarting WSL:
 
@@ -92,7 +42,7 @@ wsl --shutdown
 wsl -d Ubuntu-24.04
 ```
 
-The benchmark scripts detect the available logical CPUs automatically; eight threads are not a requirement.
+The benchmark scripts detect the available logical CPUs automatically.
 
 ### 2. Install system dependencies and Miniforge
 
@@ -131,9 +81,7 @@ The BLAS and LAPACK specifications select MKL-compatible Conda binaries. Do not 
 
 Python 3.12 is used for compatibility with the GenTen wheel specified below.
 
-#### Why MKL?
-
-The original environment guide reported similar single-threaded Gram matrix multiplication times across its tested systems, but OpenBLAS was up to 5.67 times slower than MKL in its eight-thread tests. This is a configuration-specific observation, not a general performance guarantee. Selecting MKL for NumPy/SciPy does not automatically change the BLAS backend of independently compiled solvers.
+Selecting MKL fixes the BLAS/LAPACK backend for NumPy and SciPy. Independently compiled solvers may use a different backend.
 
 ### 4. Install the Python solvers
 
@@ -145,7 +93,7 @@ python -m pip install --only-binary=pygenten pygenten==0.1.5
 python -m pip check
 ```
 
-The Tensor Fox version must support the options used by the current scripts, including `small_cpd_threshold` and out-of-core sparse compression. The original environment guide used TensorFox 2.1.0; the installation command above targets the newer 2.5.0 release. Validate the exact combination of package versions before running a full campaign.
+Validate the installed package versions before running the benchmarks. Tensor Fox must support the options used by the scripts, including `small_cpd_threshold` and out-of-core sparse compression.
 
 For experiments with a local development version of Tensor Fox, install the intended source revision and record it separately. Package version metadata alone may not identify locally modified code. Do not copy compiled binaries or Numba caches from a different environment.
 
@@ -192,7 +140,7 @@ jupyter notebook
 
 Select the `CPD Benchmarks (MKL)` kernel. If the browser does not open automatically, use `jupyter notebook --no-browser` and open the URL printed in the terminal.
 
-Under WSL, a Windows directory such as `D:\benchmarks` is accessible as `/mnt/d/benchmarks`.
+Under WSL, Windows drives are accessible under `/mnt/`.
 
 ## Environment verification
 
@@ -327,7 +275,7 @@ M, info = tl.cpd(T, nterm=R, compression=tl.mlsvds,
 report('pytensorlab_cpd_mlsvds', M.factors)
 ```
 
-Both calls disable refinement; the second explicitly uses MLSVDS compression. The standalone NLS interface is not part of the current campaigns.
+Both calls disable refinement; the second explicitly uses MLSVDS compression.
 
 </details>
 
@@ -381,9 +329,7 @@ conda activate tfx_env_linux
 cd /path/to/benchmark/repository
 ```
 
-### Synthetic tensors
-
-The three synthetic benchmark scripts require no command-line arguments:
+For the synthetic benchmarks, set `PROFILE = 'smoke'` in the desired script to validate the complete workflow before restoring its default profile. Run the scripts directly:
 
 ```bash
 python benchmark_sparse_CPD_overrank.py
@@ -391,100 +337,46 @@ python benchmark_sparse_CPD_overrank_fast.py
 python benchmark_sparse_CPD_swamps.py
 ```
 
-For integration testing, first set `PROFILE = 'smoke'` in the desired script. Restore the original profile (`'overrank'` or `'swamps'`) for the full experiment. Each script has its own configuration block, including the solver list, trial count, resource limits, and stopping tolerance.
-
-The full campaigns write to the following directories:
-
-| Experiment | Output directory |
-| --- | --- |
-| Overrank | `cpd_sparse_results_overrank/` |
-| Overrank Fast | `cpd_sparse_results_overrank_fast/` |
-| Swamps | `cpd_sparse_results_swamps/` |
-
-The main persistent outputs are `results.csv` and `manifest.json`, with adaptive search checkpoints retained when needed. Successful results are preserved on resume. Timeout and memory-failure handling follows the policy of each script.
-
-Use separate working directories for different hardware configurations or BLAS backends, or archive the previous result directory before starting a new campaign. The script and output directory names do not change with the number of threads. The manifest checks for incompatible configurations and prevents accidental mixing of benchmark results.
-
-### Real-world tensors (FROSTT)
-
-The FROSTT script downloads sparse tensors, stores values and indices in NumPy arrays, and uses memory-mapped files for out-of-core processing. Unlike the synthetic scripts, it takes positional command-line arguments:
+For the FROSTT benchmarks, use the positional arguments defined in `frostt_out-of-core.py`:
 
 ```text
 python frostt_out-of-core.py NAME SUFFIX R SVD_N_COMPONENTS DOWNLOAD EXECUTE_TENSORFOX EXECUTE_GENTEN EXECUTE_SPLATT
 ```
 
-`NAME` selects the tensor, `SUFFIX` labels the output, `R` is the nominal rank printed in the log, and `SVD_N_COMPONENTS` sets the MLSVD compression dimension. The last four arguments are binary flags (`0` or `1`). The actual CPD ranks and trial count are defined by `ranks` and `trials` inside the script.
+The last four arguments are binary flags (`0` or `1`). The CPD ranks and trial count are configured inside the script. Create the output directory before running it (`mkdir -p summary`).
 
-For example, to download NELL-2 and run Tensor Fox with 100 MLSVD components:
-
-```bash
-mkdir -p summary
-python frostt_out-of-core.py nell-2 linux 50 100 1 1 0 0
-```
-
-Each invocation processes one tensor. Retain the output summaries and remove unnecessary intermediate files between invocations. Ensure that sufficient disk space is available for the compressed download, the memory-mapped arrays, and temporary files. The GenTen adapter creates an additional unsigned 64-bit index array, and SPLATT may require substantially more RAM than the raw sparse representation.
-
-## Benchmark methodology
-
-### Error and stopping criteria
-
-For a sparse input tensor $T$ and its CP approximation $M$, the common relative reconstruction error in the synthetic experiments is
-
-$$
-\frac{\lVert T-M\rVert_F}{\lVert T\rVert_F}.
-$$
-
-All implicit zeros are included. The Swamps experiment additionally reports factor recovery error, accounting for the permutation, scaling, and sign ambiguities of CPD. It uses a QR-based residual calculation to avoid cancellation near exact reconstruction.
-
-The synthetic campaigns use a fit-improvement tolerance of `4e-4`, where fit is defined as one minus the relative Frobenius error. The tolerance is passed through solver-specific interfaces; native numerical safeguards and other stopping rules are retained. For compressed methods, the stopping criterion applies to the tensor being optimized, whereas the synthetic benchmarks report the reconstruction error on the original tensor.
-
-The adaptive Tensor Fox method uses the GenTen CP-ALS reconstruction error for the same tensor and trial as its target. Overrank and Swamps search even MLSVD dimensions starting at 4. Overrank Fast searches dimensions from 1 to the requested CPD rank and requires a strictly lower error than the reference.
-
-### Timing and resource usage
-
-The synthetic experiments group solver workers by solver and tensor order to reuse compiled Numba code. The first Tensor Fox solve in a worker session is an untimed warm-up. Reported solver times exclude input generation, warm-up, and the common error calculation, but include solver-specific conversions and compression.
-
-By default, the synthetic campaigns enforce a sampled process-tree RSS limit of 48 GiB and a timeout of 10,000 seconds per attempt. These are benchmark settings, not operating system memory limits. The monitoring code samples memory and CPU usage, so brief peaks may be missed.
-
-The manifest records the configured thread count, CPU affinity, numerical library environment, package versions, and SPLATT executable hash. The CSV also records average CPU utilization, sampled peak CPU utilization, and sampled thread counts. CPU time divided by wall-clock time measures average CPU utilization in logical-core equivalents; it is not parallel speedup.
-
-### SPLATT comparability
-
-The synthetic SPLATT adapter compacts active indices before CPD and restores zero rows to the factor matrices afterward. This preserves the best achievable rank-constrained approximation error, but can reduce the amount of work performed on tensors with many empty slices. Its common solver timer includes the conversion and CLI input/output costs. Native SPLATT timings and active mode dimensions are recorded separately.
-
-Text-based factor export can limit the accuracy of near-exact reconstruction errors. In the FROSTT script, the native C worker instead returns the fit directly and times the one-time preparation separately. These timings should be interpreted according to their respective measurement protocols.
+Use separate result directories or archive existing results before changing hardware, numerical backends or experimental settings. Do not combine incompatible campaigns. Preserve the generated manifests and CSV files where available.
 
 ## Storage and memory
 
-On WSL, repositories and datasets may reside on mounted Windows drives, but native Linux storage can offer better performance for memory-mapped arrays and out-of-core scratch files. Measure the actual access pattern before relocating large datasets.
+Use a native Linux filesystem for memory-mapped arrays and temporary out-of-core files where practical. Under WSL, access to mounted Windows drives may have different I/O performance. Ensure that sufficient disk space is available for input data and temporary files.
 
 ```bash
-df -h . ~
+df -h . /tmp
 free -h
-# Optional monitoring, in separate terminals:
+# Optional monitoring in separate terminals:
 vmstat 2
 iostat -xz 2
 ```
 
-WSL's `ext4.vhdx` virtual disk can grow while temporary files are created; deleting files may not immediately shrink the virtual disk. Avoid concurrent benchmark campaigns on the same machine, keep the power policy consistent, and minimize unrelated CPU and I/O activity.
+Under WSL, deleting temporary files does not necessarily shrink the virtual disk immediately. Avoid concurrent benchmark campaigns and other computationally intensive workloads during timing measurements. Keep the power policy and resource limits consistent.
 
 ## Reproducibility checklist
 
-Before starting a full campaign:
+- [ ] Linux or WSL 2 and the intended Conda environment are active.
+- [ ] NumPy and SciPy use the intended MKL backend.
+- [ ] CPU affinity and thread settings are verified.
+- [ ] GenTen and SPLATT are installed and their parallelism and backends are verified.
+- [ ] Numerical validation and smoke tests have completed successfully.
+- [ ] Results from incompatible environments are kept separate.
+- [ ] JIT warm-up is excluded from measured solver time where applicable.
+- [ ] Package versions, hardware, resource limits and solver settings are recorded.
 
-- [ ] Confirm Linux or WSL 2 and activate `tfx_env_linux`.
-- [ ] Verify that NumPy/SciPy use the intended MKL backend.
-- [ ] Verify the available CPUs and the configured thread count.
-- [ ] Check that all required solvers are installed and functional.
-- [ ] Complete the numerical validation and a smoke campaign.
-- [ ] Use a fresh output directory for a different hardware or software configuration.
-- [ ] Record the resource limits and preserve the manifest and results CSV.
-- [ ] Confirm that warm-up is excluded from measured synthetic solver times and that the common error covers the whole tensor.
-
-The following commands provide additional environment records:
+Record the environment alongside the benchmark outputs:
 
 ```bash
 conda list > packages.txt
+conda list --explicit > conda-explicit.txt
 python -m pip freeze > pip-packages.txt
 python -m pip check
 lscpu > cpu.txt
@@ -493,15 +385,12 @@ uname -a > kernel.txt
 git -C ~/src/splatt rev-parse HEAD
 ```
 
-Retain these records with the corresponding benchmark results. The original installation guide was prepared before the MKL setup was validated on the reference machine; the installation and solver compatibility checks must therefore be repeated in the actual target environment.
+The installation commands specify the intended environment; the exported package lists and SPLATT commit identify the actual installation more precisely. Verify the environment locally before starting a full campaign.
 
 ## References
 
-- [Tensor Fox](https://pypi.org/project/TensorFox/)
-- [pyTensorlab](https://pypi.org/project/pytensorlab/)
-- [GenTen](https://github.com/sandialabs/GenTen)
-- [SPLATT](https://github.com/ShadenSmith/splatt)
-- [FROSTT — Formidable Repository of Open Sparse Tensors and Tools](http://frostt.io/)
+- [Microsoft WSL](https://learn.microsoft.com/windows/wsl/)
 - [Miniforge](https://github.com/conda-forge/miniforge)
-- [Conda-forge: switching BLAS implementation](https://conda-forge.org/docs/maintainer/knowledge_base/#switching-blas-implementation)
-- [Microsoft WSL documentation](https://learn.microsoft.com/windows/wsl/)
+- [Conda-forge: switching BLAS implementations](https://conda-forge.org/docs/maintainer/knowledge_base/#switching-blas-implementation)
+- [SPLATT](https://github.com/ShadenSmith/splatt)
+- [FROSTT](https://frostt.io/)
