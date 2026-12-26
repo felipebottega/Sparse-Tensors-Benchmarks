@@ -151,10 +151,10 @@ if download == 1:
         save_text=False)
         
 # Redirect all prints to this file.
-    log_file = open(f'summary/output_{name}_{svd_n_components}_{suffix}.txt', 'w', encoding='utf-8', buffering=1)
-    original_stdout = sys.stdout
-    sys.stdout = Tee(original_stdout, log_file)
-    print(f'name = {name}\nNNZ = {nnz}\nOrder = {L}\nDimensions = {dims}\nThreads = {threads}\n\n')
+log_file = open(f'summary/output_{name}_{svd_n_components}_{suffix}.txt', 'w', encoding='utf-8', buffering=1)
+original_stdout = sys.stdout
+sys.stdout = Tee(original_stdout, log_file)
+print(f'name = {name}\nNNZ = {nnz}\nOrder = {L}\nDimensions = {dims}\nThreads = {threads}\n\n')
 
 # Tensor Fox.
 if execute_tensorfox == 1:
