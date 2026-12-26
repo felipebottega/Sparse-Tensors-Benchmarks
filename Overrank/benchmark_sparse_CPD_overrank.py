@@ -662,9 +662,9 @@ print("pyTensorlab fit stopping criterion: ok")
 # 
 # Persistent Python worker processes are grouped by solver and tensor order; Tensor Fox warms up once per session using the original same-instance untimed solve. GenTen fallback and adaptive Tensor Fox MLSVD logic are retained. SPLATT starts its native executable inside the monitored worker. The original common solve timer includes solver invocation and conversions; for SPLATT this includes compaction, temporary text input/output, process startup and factor restoration. Native SPLATT CPD and total times (rounded as printed by the executable) are separately recorded, not substituted for `elapsed_s`.
 # 
-# CPU time includes reaped child CPU time as well as Python worker CPU. RSS and peak CPU/thread counts are sampled across the process tree, including SPLATT. Fast children may escape individual peak samples; average CPU time includes them. The affinity guard checks that each worker has access to the configured number of logical CPUs. The thread environment is set automatically and recorded in the manifest. The 48 GiB cap and timeout retain the original semantics.
+# CPU time includes reaped child CPU time as well as Python worker CPU. RSS is sampled across the process tree, including SPLATT. Average CPU time includes reaped children. The affinity guard checks that each worker has access to the configured number of logical CPUs. The thread environment is set automatically and recorded in the manifest. The 48 GiB cap and timeout retain the original semantics.
 # 
-# The manifest prevents combining incompatible campaigns. The CSV is atomically updated after each result and keeps its original column names (new SPLATT-specific fields added). Successful tasks are skipped and configuration-level timeout/RAM failures reused as before. The adaptive search retains per-case checkpoints when needed for resumption, removing them after a successful or conclusive search. No permanent datasets, log directories, or figures are produced. Temporary diagnostics are retained only as bounded failure excerpts in the CSV.
+# The manifest prevents combining incompatible campaigns. The CSV is atomically updated after each result and preserves the remaining column names (retired CPU peak fields are removed on resume). Successful tasks are skipped and configuration-level timeout/RAM failures reused as before. The adaptive search retains per-case checkpoints when needed for resumption, removing them after a successful or conclusive search. No permanent datasets, log directories, or figures are produced. Temporary diagnostics are retained only as bounded failure excerpts in the CSV.
 # 
 
 
@@ -711,7 +711,7 @@ manifest = dict(protocol_revision='linux-overrank-splatt-fit-4e-4-native-v3-auto
                 data_policy='full tensor Frobenius / zeros known',
                 memory_policy='per-attempt sampled process-tree RSS including retained session state and warm-up if performed',
                 execution_policy='persistent Python process per solver and L; SPLATT CLI child per task; deterministic regenerated input' ,
-                cpu_policy='worker process_time plus reaped children CPU for solver/request; sampled process-tree peak cores and threads',
+                cpu_policy='worker process_time plus reaped children CPU for solver/request',
                 optimization_policy='native solver stopping criteria; fit-improvement tolerance; local optimization tensor; original adaptive MLSVD search',
                 fit_tolerance=FIT_TOL,
                 tensorfox_small_cpd_threshold=0,
@@ -755,6 +755,10 @@ old_memory_limit = RAM_LIMIT_GIB
 history = [RAM_LIMIT_GIB]
 if MANIFEST.exists():
     previous = json.loads(MANIFEST.read_text(encoding='utf8'))
+    # Migrate only the retired CPU peak telemetry; all other manifest checks remain active.
+    if previous.get('cpu_policy') == ('worker process_time plus reaped children CPU for solver/request; '
+                                      'sampled process-tree peak cores and threads'):
+        previous['cpu_policy'] = manifest['cpu_policy']
     old_memory_limit = previous.get('ram_limit_gib')
     ignored = {'ram_limit_gib', 'ram_limit_history', 'resume_policy'}
     if MAX_TENSOR_NONZEROS >= previous.get('generator_max_nnz', float('inf')):
@@ -858,12 +862,43 @@ def write_results_atomic(frame):
         temp.unlink(missing_ok=True)
 
 
+# Retired telemetry columns are removed from existing results and adaptive checkpoints.
+LEGACY_CPU_PEAK_FIELDS = ('cpu_peak_cores_sampled', 'cpu_peak_threads_sampled')
+
+
+def migrate_cpu_peak_checkpoints():
+    for checkpoint in CHECKPOINT_DIR.glob('*.json'):
+        try:
+            saved = json.loads(checkpoint.read_text(encoding='utf8'))
+        except (ValueError, UnicodeError):
+            continue  # Existing checkpoint validation handles malformed JSON.
+        if not isinstance(saved, dict) or not isinstance(saved.get('attempts'), list):
+            continue
+        changed = False
+        for item in saved['attempts']:
+            if isinstance(item, dict):
+                for field in LEGACY_CPU_PEAK_FIELDS:
+                    if field in item:
+                        del item[field]
+                        changed = True
+        if changed:
+            atomic_write_text(checkpoint, json.dumps(saved))
+
+
+migrate_cpu_peak_checkpoints()
+
+
 def current_results():
-    return pd.read_csv(RESULTS_CSV, float_precision='round_trip') if RESULTS_CSV.exists() else pd.DataFrame()
+    if not RESULTS_CSV.exists():
+        return pd.DataFrame()
+    return pd.read_csv(RESULTS_CSV, float_precision='round_trip').drop(
+        columns=list(LEGACY_CPU_PEAK_FIELDS), errors='ignore')
 
 
 # Restore canonical CSV order on resume; preserve original RAM caps.
 results_state = current_results()
+if RESULTS_CSV.exists() and results_state.empty:
+    write_results_atomic(results_state)
 if not results_state.empty:
     if 'ram_limit_gib' not in results_state.columns:
         results_state['ram_limit_gib'] = old_memory_limit
@@ -907,27 +942,6 @@ def rss_tree_bytes(proc):
     return total
 
 
-def sample_cpu_tree(proc):
-    """Read cumulative CPU seconds and OS threads for a process and its children.
-
-    Missing or exited processes are ignored. This sampling function imposes no additional CPU affinity or thread limits.
-    """
-    try:
-        family = [proc] + proc.children(recursive=True)
-    except (psutil.NoSuchProcess, psutil.AccessDenied):
-        family = [proc]
-    cpu_by_pid = {}
-    threads = 0
-    for p in family:
-        try:
-            t = p.cpu_times()
-            cpu_by_pid[p.pid] = float(t.user + t.system)
-            threads += p.num_threads()
-        except (psutil.NoSuchProcess, psutil.AccessDenied, psutil.ZombieProcess):
-            continue
-    return cpu_by_pid, threads
-
-
 def terminate_tree(proc):
     # Workers have their own process group, including the native SPLATT child.
     # Kill the entire group even if a child was created after the last sample.
@@ -944,7 +958,6 @@ def blank_solver_result(info, solver):
                incremental_peak_rss_mib=np.nan, wall_s=np.nan,
                cpu_solver_s=np.nan, cpu_solver_avg_cores=np.nan, cpu_warmup_s=np.nan,
                cpu_worker_s=np.nan, cpu_worker_avg_cores=np.nan,
-               cpu_peak_cores_sampled=np.nan, cpu_peak_threads_sampled=np.nan,
                load_s=np.nan, import_s=np.nan, metric_s=np.nan,
                error='', error_type='', failure_category='', traceback='',
                svd_n_components=np.nan, target_rel_error=np.nan,
@@ -1084,10 +1097,6 @@ def run_one_solver(path, info, solver, *, attempt_name=None, worker_options=None
     config_file.write_text(json.dumps(conf), encoding='utf8')
     started = time.perf_counter()
     max_rss = 0
-    peak_threads = 0
-    peak_cores = 0.0
-    last_cpu_by_pid = {}
-    last_sample_time = None
     end_reason = None
     process = None
     monitor = None
@@ -1100,8 +1109,6 @@ def run_one_solver(path, info, solver, *, attempt_name=None, worker_options=None
         session['log'].seek(0)
         # Baseline includes the live session, before sending this task.
         max_rss = rss_tree_bytes(monitor)
-        last_cpu_by_pid, peak_threads = sample_cpu_tree(monitor)
-        last_sample_time = time.perf_counter()
         request = [str(path.resolve()), str(config_file.resolve()), str(output_file.resolve())]
         process.stdin.write(json.dumps(request) + '\n')
         process.stdin.flush()
@@ -1109,14 +1116,6 @@ def run_one_solver(path, info, solver, *, attempt_name=None, worker_options=None
             now = time.perf_counter()
             rss = rss_tree_bytes(monitor)
             max_rss = max(max_rss, rss)
-            cpu_by_pid, threads_seen = sample_cpu_tree(monitor)
-            peak_threads = max(peak_threads, threads_seen)
-            dt = now - last_sample_time
-            if dt > 0:
-                delta = sum(max(0.0, value - last_cpu_by_pid.get(pid, 0.0))
-                            for pid, value in cpu_by_pid.items())
-                peak_cores = max(peak_cores, delta / dt)
-            last_cpu_by_pid, last_sample_time = cpu_by_pid, now
             if RAM_LIMIT_GIB is not None and max_rss > RAM_LIMIT_GIB*1024**3:
                 end_reason = 'ram_limit'
                 terminate_tree(monitor)
@@ -1143,8 +1142,7 @@ def run_one_solver(path, info, solver, *, attempt_name=None, worker_options=None
         close_solver_session()
         shutil.rmtree(scratch, ignore_errors=True)
         raise
-    row.update(peak_rss_mib=max_rss/2**20, wall_s=time.perf_counter()-started,
-               cpu_peak_cores_sampled=peak_cores, cpu_peak_threads_sampled=peak_threads)
+    row.update(peak_rss_mib=max_rss/2**20, wall_s=time.perf_counter()-started)
     if end_reason:
         row.update(status=end_reason, failure_category=end_reason, error=row['error'] or f'Worker interrupted: {end_reason}')
     elif output_file.exists():
@@ -1451,7 +1449,6 @@ try:
                           f"t={result['elapsed_s']:.2g}s err={result['rel_error']:.3g} "
                           f"RSS={result['peak_rss_mib']:.1f} MiB  "
                           f"CPU={result['cpu_solver_avg_cores']:.2f} cores  "
-                          f"CPUpeak~{result['cpu_peak_cores_sampled']:.2f} cores"
                           + (' [reused timeout]' if result.get('timeout_inherited') else
                              ' [reused memory failure]' if result.get('memory_inherited') else ''), flush=True)
 
