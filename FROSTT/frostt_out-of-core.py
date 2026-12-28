@@ -324,6 +324,7 @@ if execute_genten == 1:
         globals().pop(var, None)
 
     gc.collect()
+    os.remove(f'{folder}/{name}_idxs_uint64.npy')
 
     # Return unused heap memory to the operating system (Linux/WSL).
     if sys.platform.startswith('linux'):
