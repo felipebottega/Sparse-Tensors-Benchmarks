@@ -35,7 +35,6 @@ import pandas as pd
 import psutil
 from math import prod
 
-# %% [markdown]
 # ## 2. Experiment configuration
 # Each entry is (m, rank_per_block, blocks, q). q is a four-mode expansion.
 # All campaign configurations have 15 independent, paired trials across solvers.
@@ -44,7 +43,7 @@ from math import prod
 
 # %%
 PROFILE = 'highrank'            # 'smoke' or 'highrank'
-RUN_DIR = Path('cpd_sparse_results_highrank_native' if PROFILE == 'highrank' else 'cpd_sparse_results_highrank_native_smoke')
+RUN_DIR = Path(f'cpd_sparse_results_{PROFILE}')
 FIT_TOL = 4e-4
 BASE_SEED = 20261118
 SOLVERS = ['tensorfox_dgn_out_of_core', 'tensorfox_dgn_out_of_core_smart',
