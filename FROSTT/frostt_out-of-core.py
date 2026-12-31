@@ -180,7 +180,7 @@ if execute_tensorfox == 1:
         svd_n_components = svd_n_components
 
     start = time.time()
-    S, U, sigmas, error = tfx.mlsvd(T, Tsize, 0, options)
+    S, U, sigmas, error = tfx.mlsvd(T, 0, options, Tsize=Tsize)
     end = time.time()
     print(f'Total time to compute MLSVD: {end - start:.3f} seconds\n\n')
 
