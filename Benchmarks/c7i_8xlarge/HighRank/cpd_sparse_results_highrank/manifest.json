@@ -1,0 +1,371 @@
+{
+  "protocol_revision": "linux-highrank-12cases-frostt-native-smart-v2",
+  "profile": "highrank",
+  "family": "highrank",
+  "cases": [
+    [
+      8,
+      64,
+      4,
+      [
+        4,
+        4,
+        4,
+        4
+      ]
+    ],
+    [
+      8,
+      32,
+      4,
+      [
+        1,
+        4,
+        8,
+        8
+      ]
+    ],
+    [
+      4,
+      16,
+      8,
+      [
+        2,
+        4,
+        8,
+        32
+      ]
+    ],
+    [
+      8,
+      64,
+      2,
+      [
+        1,
+        1,
+        16,
+        32
+      ]
+    ],
+    [
+      16,
+      64,
+      4,
+      [
+        2,
+        2,
+        2,
+        2
+      ]
+    ],
+    [
+      8,
+      64,
+      4,
+      [
+        1,
+        1,
+        1,
+        256
+      ]
+    ],
+    [
+      8,
+      64,
+      4,
+      [
+        8,
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      8,
+      32,
+      4,
+      [
+        1,
+        16,
+        16,
+        16
+      ]
+    ],
+    [
+      4,
+      16,
+      8,
+      [
+        4,
+        8,
+        16,
+        64
+      ]
+    ],
+    [
+      8,
+      64,
+      2,
+      [
+        1,
+        1,
+        64,
+        128
+      ]
+    ],
+    [
+      16,
+      64,
+      4,
+      [
+        4,
+        4,
+        4,
+        4
+      ]
+    ],
+    [
+      8,
+      64,
+      4,
+      [
+        1,
+        1,
+        1,
+        4096
+      ]
+    ]
+  ],
+  "configurations": [
+    [
+      "A",
+      8,
+      64,
+      4,
+      [
+        4,
+        4,
+        4,
+        4
+      ],
+      [
+        8,
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "B",
+      8,
+      32,
+      4,
+      [
+        1,
+        4,
+        8,
+        8
+      ],
+      [
+        1,
+        16,
+        16,
+        16
+      ]
+    ],
+    [
+      "C",
+      4,
+      16,
+      8,
+      [
+        2,
+        4,
+        8,
+        32
+      ],
+      [
+        4,
+        8,
+        16,
+        64
+      ]
+    ],
+    [
+      "D",
+      8,
+      64,
+      2,
+      [
+        1,
+        1,
+        16,
+        32
+      ],
+      [
+        1,
+        1,
+        64,
+        128
+      ]
+    ],
+    [
+      "E",
+      16,
+      64,
+      4,
+      [
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        4,
+        4,
+        4,
+        4
+      ]
+    ],
+    [
+      "F",
+      8,
+      64,
+      4,
+      [
+        1,
+        1,
+        1,
+        256
+      ],
+      [
+        1,
+        1,
+        1,
+        4096
+      ]
+    ]
+  ],
+  "trials": 15,
+  "solvers": [
+    "tensorfox_dgn_out_of_core",
+    "tensorfox_dgn_out_of_core_smart",
+    "genten_cpals",
+    "splatt_cpals"
+  ],
+  "base_seed": 20261118,
+  "first_trial_seed": 42,
+  "timeout_s": 10000,
+  "ram_limit_gib": 48.0,
+  "rss_sample_s": 0.05,
+  "thread_policy": "32 threads, no explicit OpenMP binding",
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "splatt_executable_sha256": "f46daf1b6fbf85343d6c8d800437b1fe5f944580b16c1eefaf88af3d432fab42",
+  "inherited_thread_env": {
+    "OMP_NUM_THREADS": "32",
+    "MKL_NUM_THREADS": "32",
+    "OPENBLAS_NUM_THREADS": "32",
+    "NUMEXPR_NUM_THREADS": null,
+    "VECLIB_MAXIMUM_THREADS": null,
+    "BLIS_NUM_THREADS": "32",
+    "KOKKOS_NUM_THREADS": "32",
+    "NUMBA_NUM_THREADS": "32",
+    "OMP_PROC_BIND": "false",
+    "OMP_PLACES": null,
+    "OMP_MAX_ACTIVE_LEVELS": "1"
+  },
+  "generator_max_nnz": 67108864,
+  "versions": {
+    "TensorFox": "2.9.0",
+    "pygenten": "0.1.5",
+    "splatt": "splatt v2.0.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "psutil": "7.2.2"
+  },
+  "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.43",
+  "python": "3.12.16 (main, Oct 26 2026, 11:37:43) [GCC 15.3.0]",
+  "processor": "",
+  "logical_cpus": 32,
+  "data_policy": "native full tensor Frobenius error / zeros known; same original .npy files across solvers; exact target rank",
+  "memory_policy": "per-attempt sampled active process-tree RSS including warm-up; idle Tensor Fox RSS recorded separately",
+  "execution_policy": "case/trial/solver; shared Tensor Fox process, warm-up per initialization; GenTen and native SPLATT isolated per tensor; shared original memmaps; no retained compression",
+  "cpu_policy": "worker process_time plus reaped children CPU for solver/request",
+  "timing_policy": "elapsed_s: CPD and solver-specific input preparation; excludes common generation, imports, warmup and one-time SPLATT build; native_cpd_s and preparation_s recorded separately",
+  "splatt_worker_sha256": "95868b5173deb05edde1c6cf857b695255eee3a276dcafc8ccf22c938fe9604b",
+  "splatt_library_override": null,
+  "splatt_include_override": null,
+  "fit_tolerance": 0.0004,
+  "tensorfox_small_cpd_threshold": 0,
+  "fit_policy": "native stopping rules preserved; fit tolerance passed via supported interfaces",
+  "solver_option_overrides": {
+    "genten_cpals": {
+      "tol": 0.0004,
+      "input": "uint64 index memmap, copy=False",
+      "mttkrp_method": "perm if nnz*L*8 < 0.5*available RAM; else atomic",
+      "fallback": "atomic on perm exception"
+    },
+    "splatt_cpals": {
+      "threads": 32,
+      "tol": 0.0004,
+      "interface": "native C API",
+      "maxiters": 50,
+      "regularize": 0,
+      "csf": "TWOMODE",
+      "tile": "NOTILE",
+      "input": "one-based text COO, all slices active"
+    },
+    "tensorfox_dgn_out_of_core": {
+      "method": "dGN",
+      "tol_improv": 0.0004,
+      "small_cpd_threshold": 0,
+      "input": "read-only .npy memmaps",
+      "compression": "native defaults; no privileged information"
+    },
+    "tensorfox_dgn_out_of_core_smart": {
+      "method": "dGN",
+      "initialization": "smart",
+      "tol_improv": 0.0004,
+      "small_cpd_threshold": 0,
+      "input": "read-only .npy memmaps",
+      "compression": "native defaults; no privileged information"
+    }
+  },
+  "ram_limit_history": [
+    48.0
+  ],
+  "resume_policy": "skip ok and solver/configuration timeout or memory failures; retry other non-ok; atomic upsert"
+}

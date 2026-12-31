@@ -1,0 +1,333 @@
+name = nips
+NNZ = 3101609
+Order = 4
+Dimensions = (2482, 2862, 14036, 17)
+Threads = 8
+
+
+Warm-up: order 3 CPDs
+      0%      4%      9%     14%     19%     23%     28%     33%     38%     42%     47%     52%     57%     61%     66%     71%     76%     80%     85%     90%     95%    100%
+Warm-up: order 4 CPDs
+      0%      3%      7%     11%     15%     19%     23%     26%     30%     34%     38%     42%     46%     50%     53%     57%     61%     65%     69%     73%     76%     80%     84%     88%     92%     96%    100%
+Warm-up: order 5 CPDs
+      0%      3%      7%     11%     15%     19%     23%     26%     30%     34%     38%     42%     46%     50%     53%     57%     61%     65%     69%     73%     76%     80%     84%     88%     92%     96%    100%
+
+
+=================================
+Computing CPD with TENSOR FOX
+
+norm(T) = 8355.68022365624
+
+
+    MLSVD shortcut automatically enabled for mode 4.
+    Sorted fiber reuse disabled: free mode uses the identity basis. Using standard sparse multilinear multiplication.
+    Compressing unfolding mode 1 (out-of-core)
+    [profile] External fiber sort: 1 runs | 1 workers | 3,101,609 entries per run | auxiliary memory budget: 48.127 GiB | 24 bytes per record
+    [profile] External fiber runs: 0.763 seconds
+    [profile] External fiber merge: 0.000 seconds | 0 rounds
+    [profile] Sorted fibers: RAM | 0.074 GB
+    [profile] Active unfolding rows: 0.007 seconds | RAM: 0.684 GiB
+    [profile] Implicit Gram product 1: 2.191 seconds | RAM: 0.699 GiB
+    [profile] Implicit Gram product 2: 0.533 seconds | RAM: 0.714 GiB
+    [profile] Implicit Gram product 3: 0.516 seconds | RAM: 0.714 GiB
+    [profile] Implicit Gram product 4: 0.497 seconds | RAM: 0.716 GiB
+    [profile] MLSVD implicit Gram compression mode 1: 4.5298922 seconds | RAM: 0.649 GiB
+    Compressing unfolding mode 2 (out-of-core)
+    [profile] External fiber sort: 1 runs | 1 workers | 3,101,609 entries per run | auxiliary memory budget: 47.527 GiB | 24 bytes per record
+    [profile] External fiber runs: 0.296 seconds
+    [profile] External fiber merge: 0.000 seconds | 0 rounds
+    [profile] Sorted fibers: RAM | 0.074 GB
+    [profile] Active unfolding rows: 0.007 seconds | RAM: 0.715 GiB
+    [profile] Implicit Gram product 1: 0.260 seconds | RAM: 0.715 GiB
+    [profile] Implicit Gram product 2: 0.291 seconds | RAM: 0.726 GiB
+    [profile] Implicit Gram product 3: 0.277 seconds | RAM: 0.726 GiB
+    [profile] Implicit Gram product 4: 0.282 seconds | RAM: 0.726 GiB
+    [profile] MLSVD implicit Gram compression mode 2: 1.4369483 seconds | RAM: 0.657 GiB
+    Compressing unfolding mode 3 (out-of-core)
+    [profile] External fiber sort: 1 runs | 1 workers | 3,101,609 entries per run | auxiliary memory budget: 46.852 GiB | 24 bytes per record
+    [profile] External fiber runs: 0.220 seconds
+    [profile] External fiber merge: 0.000 seconds | 0 rounds
+    [profile] Sorted fibers: RAM | 0.074 GB
+    [profile] Active unfolding rows: 0.007 seconds | RAM: 0.725 GiB
+    [profile] Implicit Gram product 1: 0.103 seconds | RAM: 0.732 GiB
+    [profile] Implicit Gram product 2: 0.119 seconds | RAM: 0.732 GiB
+    [profile] Implicit Gram product 3: 0.116 seconds | RAM: 0.732 GiB
+    [profile] Implicit Gram product 4: 0.120 seconds | RAM: 0.732 GiB
+    [profile] MLSVD implicit Gram compression mode 3: 0.7377026 seconds | RAM: 0.663 GiB
+    Compressing unfolding mode 4 (out-of-core)
+    [profile] MLSVD implicit Gram compression mode 4: 3.89e-05 seconds | RAM: 0.663 GiB
+    Switching to in-memory sparse multilinear multiplication: estimated memory requirement is sufficiently low.
+    Computing sparse multilinear multiplication (in-memory)
+    [profile] MLSVD contraction mode 4 | values: 0.023 GiB | out: 0.393 GiB | temporary budget: 29.190 GiB | RAM: 0.822 GiB
+    [profile] MLSVD contraction mode 3 | values: 0.393 GiB | out: 0.074 GiB | temporary budget: 28.997 GiB | RAM: 1.273 GiB
+    [profile] MLSVD contraction mode 2 | values: 0.074 GiB | out: 3.144 GiB | temporary budget: 29.221 GiB | RAM: 0.846 GiB
+    [profile] MLSVD sparse multilinear multiplication (in-memory): 6.8623347 seconds | RAM: 0.973 GiB
+Total time to compute MLSVD: 13.571 seconds
+
+
+Core tensor shape = (100, 100, 100, 17)
+Compressior error = 0.9775445506813853
+Unfoldings singular values = [array([519.67818508, 502.17600008, 444.60936044, 414.65045206,
+       399.74327045, 368.22522511, 361.33924379, 357.81160754,
+       342.17112869, 341.356097  , 335.95249466, 331.54775377,
+       329.20183132, 328.14486421, 322.56510948, 319.50681321,
+       317.46741856, 315.43771787, 312.75127346, 311.97956095,
+       309.90898169, 309.27327724, 308.44863621, 307.4135947 ,
+       305.17768718, 304.5814358 , 302.09885165, 300.14450723,
+       299.39697089, 298.02813146, 296.0544565 , 293.69436065,
+       293.13739832, 291.92037453, 290.92923132, 288.77195333,
+       286.26279206, 284.80457587, 282.99013705, 280.89505722,
+       279.32561246, 277.21650847, 275.15505881, 274.713561  ,
+       273.7725737 , 271.92311178, 271.14678859, 270.80675064,
+       270.28103177, 269.66696526, 268.17737679, 267.16023944,
+       266.92766525, 265.72449411, 265.12659485, 264.07305402,
+       262.41111329, 261.66508774, 261.35295193, 259.88502027,
+       257.7991611 , 257.31887883, 257.13405074, 256.59676988,
+       255.67029671, 254.97018409, 253.81930757, 252.94125705,
+       252.3879024 , 251.95020895, 251.57474502, 250.10480251,
+       249.79939121, 249.36077897, 248.63891922, 248.54759558,
+       247.97934049, 247.46587396, 246.50108044, 245.80755117,
+       245.39555423, 244.69553388, 244.30867923, 243.53654943,
+       243.23852176, 242.13485897, 241.72691157, 240.31771413,
+       240.12819895, 239.72895592, 238.90759011, 237.62993569,
+       237.57090592, 236.54899474, 236.10732658, 235.1432553 ,
+       234.36796736, 234.18916041, 233.55671593, 232.80923432]), array([843.08967239, 748.9770136 , 710.36283468, 686.70758364,
+       646.44861921, 625.003565  , 591.29522787, 578.91125433,
+       568.41670098, 567.04815061, 566.38775203, 544.54198904,
+       538.59548922, 533.36037045, 530.32113345, 530.00674767,
+       527.25844663, 520.71669365, 517.82065609, 512.74031325,
+       507.10388367, 504.07929259, 502.18499792, 501.33235705,
+       499.88411869, 491.77026709, 490.14723479, 478.61311516,
+       477.70806543, 476.46323131, 464.70856955, 459.7347884 ,
+       458.73582484, 458.10980575, 452.45059915, 446.86737088,
+       444.82549767, 439.98522072, 439.19135985, 435.71951543,
+       433.41515953, 429.23025707, 428.30734577, 424.50647851,
+       421.76824922, 417.01532492, 414.8690968 , 412.58121818,
+       411.57636053, 409.89850838, 408.95942961, 406.47588767,
+       405.57455032, 399.01239235, 397.7698087 , 396.60541345,
+       393.79046948, 393.24765876, 391.79757877, 389.74532971,
+       388.4966431 , 387.04755397, 385.00736706, 384.66259986,
+       383.6808371 , 380.09402869, 378.64740822, 376.79783223,
+       375.76830625, 373.94561292, 371.51177063, 370.21325316,
+       369.77170107, 365.10770081, 363.52990959, 362.43959561,
+       360.06514555, 359.02807509, 358.16818579, 354.49257041,
+       353.86349178, 353.13282417, 351.07803182, 349.10724356,
+       347.72296428, 347.03983077, 345.34533909, 344.12446852,
+       339.55448333, 337.88618064, 337.00174519, 335.43429032,
+       333.0904527 , 331.50828228, 329.92472069, 328.2458346 ,
+       326.96348345, 324.88650997, 323.87876844, 322.46059131]), array([2993.67194858, 1823.86426426, 1114.83149295, 1087.9784233 ,
+        984.99099324,  907.05985394,  854.64133857,  821.28048894,
+        766.98140859,  761.65988441,  731.86505998,  705.06482286,
+        685.66279083,  658.47032666,  647.81971679,  639.30582854,
+        623.52731903,  612.50753015,  595.96830063,  585.8411243 ,
+        583.4029649 ,  576.73502638,  557.83423888,  550.59960508,
+        543.02320955,  533.792001  ,  529.52875825,  515.91681588,
+        512.4089437 ,  509.07014499,  503.57377   ,  497.45037411,
+        490.80049703,  485.04483384,  481.98218072,  476.2607592 ,
+        473.32051239,  470.68695834,  459.89325467,  458.54302063,
+        448.95112094,  447.23127869,  445.35085639,  439.10510251,
+        435.18839272,  430.69581287,  428.14169883,  426.58039475,
+        422.32135462,  421.12432056,  419.2976932 ,  416.47213798,
+        413.4807704 ,  411.45648608,  407.04717429,  405.48657042,
+        404.21254683,  399.72978981,  397.84864502,  396.88576214,
+        394.10050136,  393.999337  ,  389.60860569,  385.64842006,
+        383.0866651 ,  380.36709145,  379.44762312,  377.48928697,
+        372.73827817,  372.06587006,  370.208105  ,  367.43269412,
+        364.57250731,  363.47448467,  361.18903177,  358.09184924,
+        357.52984836,  354.92358959,  352.7996336 ,  349.81336372,
+        347.77334697,  346.18090853,  342.50644336,  340.67139263,
+        337.83610033,  337.0807055 ,  333.27183484,  332.64963771,
+        329.95799924,  329.00568584,  327.84987587,  325.86593186,
+        322.83644217,  321.90901076,  318.47472506,  316.86404943,
+        316.0442538 ,  313.39292603,  310.22194283,  308.17050499]), array([nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan,
+       nan, nan, nan, nan])] 
+
+
+Rank-25 | Trial 1/3 | Relative error = 0.9881212571586758 | Time = 0.508 seconds
+Rank-25 | Trial 2/3 | Relative error = 0.9886555954609292 | Time = 0.372 seconds
+Rank-25 | Trial 3/3 | Relative error = 0.9876177433485168 | Time = 0.695 seconds
+Rank-50 | Trial 1/3 | Relative error = 0.9841706712978429 | Time = 0.823 seconds
+Rank-50 | Trial 2/3 | Relative error = 0.9835927576312936 | Time = 1.130 seconds
+Rank-50 | Trial 3/3 | Relative error = 0.9837241935786755 | Time = 1.045 seconds
+Rank-75 | Trial 1/3 | Relative error = 0.9815610943155595 | Time = 1.100 seconds
+Rank-75 | Trial 2/3 | Relative error = 0.9819690318670382 | Time = 1.170 seconds
+Rank-75 | Trial 3/3 | Relative error = 0.9815564501156214 | Time = 1.474 seconds
+Rank-100 | Trial 1/3 | Relative error = 0.9802400740171292 | Time = 1.764 seconds
+Rank-100 | Trial 2/3 | Relative error = 0.9802936999331897 | Time = 1.726 seconds
+Rank-100 | Trial 3/3 | Relative error = 0.9806389242963911 | Time = 1.936 seconds
+Available RAM = 58.907 GiB
+
+
+
+
+=================================
+Computing CPD with ALS-GENTEN
+
+Dimensions = (2482, 2862, 14036, 17)
+nnz = 3101609
+Sparse arrays size = 0.116 GiB
+Values view = True
+Subscripts view = True
+===============================================================================================
+
+Sparse tensor: 
+  2482 x 2862 x 14036 x 17 (1.69498e+12 total entries)
+  3101609 (0.0%) Nonzeros and 1694973422599 (100.0%) Zeros
+  8.4e+03 Frobenius norm
+
+Execution environment:
+  MPI grid: 1 x 1 x 1 x 1 processes (1 total)
+  Execution space: openmp (8 threads)
+
+Rank-25 | Trial 1/3 | Relative error = 0.9812550061741121 | Time = 1.149 seconds | Method = perm
+
+Sparse tensor: 
+  2482 x 2862 x 14036 x 17 (1.69e+12 total entries)
+  3101609 (0.0%) Nonzeros and 1694973422599 (100.0%) Zeros
+  8.4e+03 Frobenius norm
+
+Execution environment:
+  MPI grid: 1 x 1 x 1 x 1 processes (1 total)
+  Execution space: openmp (8 threads)
+
+Rank-25 | Trial 2/3 | Relative error = 0.9833091020787915 | Time = 1.132 seconds | Method = perm
+
+Sparse tensor: 
+  2482 x 2862 x 14036 x 17 (1.69e+12 total entries)
+  3101609 (0.0%) Nonzeros and 1694973422599 (100.0%) Zeros
+  8.4e+03 Frobenius norm
+
+Execution environment:
+  MPI grid: 1 x 1 x 1 x 1 processes (1 total)
+  Execution space: openmp (8 threads)
+
+Rank-25 | Trial 3/3 | Relative error = 0.9832169752354525 | Time = 1.138 seconds | Method = perm
+
+Sparse tensor: 
+  2482 x 2862 x 14036 x 17 (1.69e+12 total entries)
+  3101609 (0.0%) Nonzeros and 1694973422599 (100.0%) Zeros
+  8.4e+03 Frobenius norm
+
+Execution environment:
+  MPI grid: 1 x 1 x 1 x 1 processes (1 total)
+  Execution space: openmp (8 threads)
+
+Rank-50 | Trial 1/3 | Relative error = 0.969616495353039 | Time = 1.871 seconds | Method = perm
+
+Sparse tensor: 
+  2482 x 2862 x 14036 x 17 (1.69e+12 total entries)
+  3101609 (0.0%) Nonzeros and 1694973422599 (100.0%) Zeros
+  8.4e+03 Frobenius norm
+
+Execution environment:
+  MPI grid: 1 x 1 x 1 x 1 processes (1 total)
+  Execution space: openmp (8 threads)
+
+Rank-50 | Trial 2/3 | Relative error = 0.9657303041977806 | Time = 2.304 seconds | Method = perm
+
+Sparse tensor: 
+  2482 x 2862 x 14036 x 17 (1.69e+12 total entries)
+  3101609 (0.0%) Nonzeros and 1694973422599 (100.0%) Zeros
+  8.4e+03 Frobenius norm
+
+Execution environment:
+  MPI grid: 1 x 1 x 1 x 1 processes (1 total)
+  Execution space: openmp (8 threads)
+
+Rank-50 | Trial 3/3 | Relative error = 0.9669528195653475 | Time = 1.858 seconds | Method = perm
+
+Sparse tensor: 
+  2482 x 2862 x 14036 x 17 (1.69e+12 total entries)
+  3101609 (0.0%) Nonzeros and 1694973422599 (100.0%) Zeros
+  8.4e+03 Frobenius norm
+
+Execution environment:
+  MPI grid: 1 x 1 x 1 x 1 processes (1 total)
+  Execution space: openmp (8 threads)
+
+Rank-75 | Trial 1/3 | Relative error = 0.955702941153162 | Time = 3.232 seconds | Method = perm
+
+Sparse tensor: 
+  2482 x 2862 x 14036 x 17 (1.69e+12 total entries)
+  3101609 (0.0%) Nonzeros and 1694973422599 (100.0%) Zeros
+  8.4e+03 Frobenius norm
+
+Execution environment:
+  MPI grid: 1 x 1 x 1 x 1 processes (1 total)
+  Execution space: openmp (8 threads)
+
+Rank-75 | Trial 2/3 | Relative error = 0.9552556294015631 | Time = 3.275 seconds | Method = perm
+
+Sparse tensor: 
+  2482 x 2862 x 14036 x 17 (1.69e+12 total entries)
+  3101609 (0.0%) Nonzeros and 1694973422599 (100.0%) Zeros
+  8.4e+03 Frobenius norm
+
+Execution environment:
+  MPI grid: 1 x 1 x 1 x 1 processes (1 total)
+  Execution space: openmp (8 threads)
+
+Rank-75 | Trial 3/3 | Relative error = 0.9533465561414374 | Time = 3.606 seconds | Method = perm
+
+Sparse tensor: 
+  2482 x 2862 x 14036 x 17 (1.69e+12 total entries)
+  3101609 (0.0%) Nonzeros and 1694973422599 (100.0%) Zeros
+  8.4e+03 Frobenius norm
+
+Execution environment:
+  MPI grid: 1 x 1 x 1 x 1 processes (1 total)
+  Execution space: openmp (8 threads)
+
+Rank-100 | Trial 1/3 | Relative error = 0.9458129024634672 | Time = 3.988 seconds | Method = perm
+
+Sparse tensor: 
+  2482 x 2862 x 14036 x 17 (1.69e+12 total entries)
+  3101609 (0.0%) Nonzeros and 1694973422599 (100.0%) Zeros
+  8.4e+03 Frobenius norm
+
+Execution environment:
+  MPI grid: 1 x 1 x 1 x 1 processes (1 total)
+  Execution space: openmp (8 threads)
+
+Rank-100 | Trial 2/3 | Relative error = 0.9436646751008997 | Time = 3.524 seconds | Method = perm
+
+Sparse tensor: 
+  2482 x 2862 x 14036 x 17 (1.69e+12 total entries)
+  3101609 (0.0%) Nonzeros and 1694973422599 (100.0%) Zeros
+  8.4e+03 Frobenius norm
+
+Execution environment:
+  MPI grid: 1 x 1 x 1 x 1 processes (1 total)
+  Execution space: openmp (8 threads)
+
+Rank-100 | Trial 3/3 | Relative error = 0.9432507627168092 | Time = 3.595 seconds | Method = perm
+Available RAM = 60.207 GiB
+
+
+=================================
+Computing CPD with SPLATT
+
+Dimensions = (2482, 2862, 14036, 17)
+nnz = 3101609
+Active dimensions = (np.int64(2482), np.int64(2862), np.int64(14036), np.int64(17))
+SPLATT input = /home/ubuntu/Sparse-Tensors-Benchmarks/FROSTT/nips_npy/nips_splatt.tns
+File size = 0.055 GiB
+Text file preparation time = 0.192 seconds
+SPLATT CSF dimensions = (2482, 2862, 14036, 17)
+SPLATT load and CSF construction time = 0.668 seconds
+SPLATT total one-time preparation = 0.860 seconds
+Rank-25 | Trial 1/3 | Relative error = 0.98334 | Time = 1.646 seconds
+Rank-25 | Trial 2/3 | Relative error = 0.98405 | Time = 1.572 seconds
+Rank-25 | Trial 3/3 | Relative error = 0.98455 | Time = 1.530 seconds
+Rank-50 | Trial 1/3 | Relative error = 0.96638 | Time = 2.271 seconds
+Rank-50 | Trial 2/3 | Relative error = 0.96886 | Time = 2.802 seconds
+Rank-50 | Trial 3/3 | Relative error = 0.96792 | Time = 2.052 seconds
+Rank-75 | Trial 1/3 | Relative error = 0.95555 | Time = 3.696 seconds
+Rank-75 | Trial 2/3 | Relative error = 0.95754 | Time = 3.616 seconds
+Rank-75 | Trial 3/3 | Relative error = 0.95538 | Time = 3.676 seconds
+Rank-100 | Trial 1/3 | Relative error = 0.94245 | Time = 4.206 seconds
+Rank-100 | Trial 2/3 | Relative error = 0.94286 | Time = 4.394 seconds
+Rank-100 | Trial 3/3 | Relative error = 0.94470 | Time = 4.134 seconds
+
+
+Finished!

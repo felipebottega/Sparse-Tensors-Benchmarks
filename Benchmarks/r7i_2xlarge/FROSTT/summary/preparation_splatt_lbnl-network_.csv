@@ -1,0 +1,2 @@
+tensor,order,nnz,dimensions,threads,active_dimensions,empty_slices_removed,input_reused,input_file_size_gib,file_preparation_time,load_csf_time,time
+lbnl-network,5,1698825,"[1605, 4198, 1631, 4209, 868131]",8,"[1605, 4198, 1631, 4209, 868131]","[0, 0, 0, 0, 0]",False,0.05134719517081976,0.15420246124267578,0.651613712310791,0.8058161735534668

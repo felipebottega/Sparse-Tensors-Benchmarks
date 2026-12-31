@@ -1,0 +1,2 @@
+tensor,order,nnz,dimensions,threads,active_dimensions,empty_slices_removed,input_reused,input_file_size_gib,file_preparation_time,load_csf_time,time
+uber,4,3309490,"[183, 24, 1140, 1717]",8,"[183, 24, 1140, 1717]","[0, 0, 0, 0]",False,0.050209540873765945,0.19862794876098633,0.6592686176300049,0.8578965663909912

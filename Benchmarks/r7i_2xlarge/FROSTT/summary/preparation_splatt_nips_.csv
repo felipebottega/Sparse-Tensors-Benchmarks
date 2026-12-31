@@ -1,0 +1,2 @@
+tensor,order,nnz,dimensions,threads,active_dimensions,empty_slices_removed,input_reused,input_file_size_gib,file_preparation_time,load_csf_time,time
+nips,4,3101609,"[2482, 2862, 14036, 17]",8,"[2482, 2862, 14036, 17]","[0, 0, 0, 0]",False,0.05486543755978346,0.1919698715209961,0.6675763130187988,0.8595461845397949

@@ -1,0 +1,334 @@
+{
+  "protocol_revision": "linux-swamps-splatt-fit-4e-4-native-v3-auto-threads",
+  "profile": "swamps",
+  "family": "collinear",
+  "cases": [
+    [
+      3,
+      80,
+      500,
+      0.1
+    ],
+    [
+      3,
+      80,
+      500,
+      0.5
+    ],
+    [
+      3,
+      80,
+      500,
+      0.9
+    ],
+    [
+      3,
+      80,
+      2000,
+      0.1
+    ],
+    [
+      3,
+      80,
+      2000,
+      0.5
+    ],
+    [
+      3,
+      80,
+      2000,
+      0.9
+    ],
+    [
+      3,
+      80,
+      8000,
+      0.1
+    ],
+    [
+      3,
+      80,
+      8000,
+      0.5
+    ],
+    [
+      3,
+      80,
+      8000,
+      0.9
+    ],
+    [
+      3,
+      80,
+      32000,
+      0.1
+    ],
+    [
+      3,
+      80,
+      32000,
+      0.5
+    ],
+    [
+      3,
+      80,
+      32000,
+      0.9
+    ],
+    [
+      4,
+      80,
+      500,
+      0.1
+    ],
+    [
+      4,
+      80,
+      500,
+      0.5
+    ],
+    [
+      4,
+      80,
+      500,
+      0.9
+    ],
+    [
+      4,
+      80,
+      2000,
+      0.1
+    ],
+    [
+      4,
+      80,
+      2000,
+      0.5
+    ],
+    [
+      4,
+      80,
+      2000,
+      0.9
+    ],
+    [
+      4,
+      80,
+      8000,
+      0.1
+    ],
+    [
+      4,
+      80,
+      8000,
+      0.5
+    ],
+    [
+      4,
+      80,
+      8000,
+      0.9
+    ],
+    [
+      4,
+      80,
+      32000,
+      0.1
+    ],
+    [
+      4,
+      80,
+      32000,
+      0.5
+    ],
+    [
+      4,
+      80,
+      32000,
+      0.9
+    ],
+    [
+      5,
+      80,
+      500,
+      0.1
+    ],
+    [
+      5,
+      80,
+      500,
+      0.5
+    ],
+    [
+      5,
+      80,
+      500,
+      0.9
+    ],
+    [
+      5,
+      80,
+      2000,
+      0.1
+    ],
+    [
+      5,
+      80,
+      2000,
+      0.5
+    ],
+    [
+      5,
+      80,
+      2000,
+      0.9
+    ],
+    [
+      5,
+      80,
+      8000,
+      0.1
+    ],
+    [
+      5,
+      80,
+      8000,
+      0.5
+    ],
+    [
+      5,
+      80,
+      8000,
+      0.9
+    ],
+    [
+      5,
+      80,
+      32000,
+      0.1
+    ],
+    [
+      5,
+      80,
+      32000,
+      0.5
+    ],
+    [
+      5,
+      80,
+      32000,
+      0.9
+    ]
+  ],
+  "trials": 15,
+  "solvers": [
+    "tensorfox_dgn",
+    "pytensorlab_cpd",
+    "pytensorlab_cpd_mlsvds",
+    "genten_cpals",
+    "splatt_cpals",
+    "tensorfox_dgn_min",
+    "tensorfox_dgn_smart",
+    "tensorfox_dgn_ttcpd"
+  ],
+  "R": 10,
+  "base_seed": 20261118,
+  "timeout_s": 10000,
+  "ram_limit_gib": 48.0,
+  "rss_sample_s": 0.05,
+  "thread_policy": "8 threads, no explicit OpenMP binding",
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "splatt_executable_sha256": "f46daf1b6fbf85343d6c8d800437b1fe5f944580b16c1eefaf88af3d432fab42",
+  "inherited_thread_env": {
+    "OMP_NUM_THREADS": "8",
+    "MKL_NUM_THREADS": "8",
+    "OPENBLAS_NUM_THREADS": "8",
+    "NUMEXPR_NUM_THREADS": null,
+    "VECLIB_MAXIMUM_THREADS": null,
+    "BLIS_NUM_THREADS": "8",
+    "KOKKOS_NUM_THREADS": "8",
+    "NUMBA_NUM_THREADS": "8",
+    "OMP_PROC_BIND": "false",
+    "OMP_PLACES": null,
+    "OMP_MAX_ACTIVE_LEVELS": "1"
+  },
+  "generator_max_nnz": 20000000,
+  "solver_max_n": {},
+  "versions": {
+    "TensorFox": "2.9.0",
+    "pygenten": "0.1.5",
+    "pytensorlab": "2025.12.0",
+    "splatt": "splatt v2.0.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "psutil": "7.2.2"
+  },
+  "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.43",
+  "python": "3.12.16 (main, Oct 26 2026, 11:37:43) [GCC 15.3.0]",
+  "processor": "",
+  "logical_cpus": 8,
+  "data_policy": "full tensor Frobenius via QR of CP difference / zeros known; balanced factor recovery error",
+  "seed_policy": "original swamps input seed and paired solver seed independent of c",
+  "memory_policy": "per-attempt sampled process-tree RSS including retained session state and warm-up if performed",
+  "execution_policy": "persistent Python process per solver and L; SPLATT CLI child per task; deterministic regenerated input",
+  "cpu_policy": "worker process_time plus reaped children CPU for solver/request",
+  "optimization_policy": "native solver stopping criteria; fit-improvement tolerance; local optimization tensor; original adaptive MLSVD search",
+  "fit_tolerance": 0.0004,
+  "tensorfox_small_cpd_threshold": 0,
+  "fit_policy": "native stopping rules preserved; no solver code modifications; fit tolerance passed via supported interfaces; pyTensorlab exact fit callback appended to native criteria after two completed iterations",
+  "solver_option_overrides": {
+    "pytensorlab_cpd": {
+      "fit_tolerance": 0.0004,
+      "stopping_criteria_protocol": "append",
+      "refinement": false
+    },
+    "pytensorlab_cpd_mlsvds": {
+      "compression": "mlsvds",
+      "refinement": false,
+      "fit_tolerance": 0.0004,
+      "stopping_criteria_protocol": "append"
+    },
+    "genten_cpals": {
+      "tol": 0.0004,
+      "fallback_on_error": {
+        "maxiters": 100,
+        "tol": 0.0004,
+        "full_gram": true,
+        "rank_def_solver": true,
+        "rcond": 1e-08,
+        "penalty": 1e-06
+      }
+    },
+    "splatt_cpals": {
+      "threads": 8,
+      "tol": 0.0004,
+      "empty_slices": "compact and restore",
+      "interface": "CLI text factors"
+    },
+    "tensorfox_dgn_smart": {
+      "initialization": "smart"
+    },
+    "tensorfox_dgn_ttcpd": {
+      "method": "ttcpd"
+    },
+    "tensorfox_dgn_min": {
+      "start_svd_n_components": 4,
+      "step": 2,
+      "max_svd_n_components": "even ceiling of generating rank R",
+      "target": "genten_cpals same-case full Frobenius error"
+    }
+  },
+  "ram_limit_history": [
+    48.0
+  ],
+  "resume_policy": "skip ok and solver/configuration timeout or memory failures; retry other non-ok; atomic upsert"
+}

@@ -1,0 +1,157 @@
+name = nell-2
+NNZ = 76879419
+Order = 3
+Dimensions = (12092, 9184, 28818)
+Threads = 32
+
+
+Warm-up: order 3 CPDs
+      0%      4%      9%     14%     19%     23%     28%     33%     38%     42%     47%     52%     57%     61%     66%     71%     76%     80%     85%     90%     95%    100%
+Warm-up: order 4 CPDs
+      0%      3%      7%     11%     15%     19%     23%     26%     30%     34%     38%     42%     46%     50%     53%     57%     61%     65%     69%     73%     76%     80%     84%     88%     92%     96%    100%
+Warm-up: order 5 CPDs
+      0%      3%      7%     11%     15%     19%     23%     26%     30%     34%     38%     42%     46%     50%     53%     57%     61%     65%     69%     73%     76%     80%     84%     88%     92%     96%    100%
+
+
+=================================
+Computing CPD with TENSOR FOX
+
+norm(T) = 731176.4913644311
+
+
+    |T| = 731176.4913644311
+    Sorted fiber reuse enabled for sparse multilinear multiplication (unfolding mode 1).
+    Compressing unfolding mode 1 (out-of-core)
+    [profile] External fiber sort: 1 runs | 1 workers | 76,879,419 entries per run | auxiliary memory budget: 48.053 GiB | 20 bytes per record
+    [profile] External fiber runs: 27.238 seconds
+    [profile] External fiber merge: 0.000 seconds | 0 rounds
+    [profile] Sorted fibers: RAM | 1.538 GB
+    [profile] Active unfolding rows: 0.150 seconds | RAM: 1.981 GiB
+    [profile] Implicit Gram product 1: 4.630 seconds | RAM: 2.068 GiB
+    [profile] Implicit Gram product 2: 3.035 seconds | RAM: 2.070 GiB
+    [profile] Implicit Gram product 3: 3.141 seconds | RAM: 2.071 GiB
+    [profile] Implicit Gram product 4: 3.142 seconds | RAM: 2.090 GiB
+    [profile] MLSVD implicit Gram compression mode 1: 41.3879714 seconds | RAM: 2.098 GiB
+    Compressing unfolding mode 2 (out-of-core)
+    [profile] External fiber sort: 1 runs | 1 workers | 76,879,419 entries per run | auxiliary memory budget: 46.687 GiB | 20 bytes per record
+    [profile] External fiber runs: 15.428 seconds
+    [profile] External fiber merge: 0.000 seconds | 0 rounds
+    [profile] Sorted fibers: RAM | 1.538 GB
+    [profile] Active unfolding rows: 0.145 seconds | RAM: 3.530 GiB
+    [profile] Implicit Gram product 1: 3.689 seconds | RAM: 3.530 GiB
+    [profile] Implicit Gram product 2: 3.691 seconds | RAM: 3.530 GiB
+    [profile] Implicit Gram product 3: 3.668 seconds | RAM: 3.530 GiB
+    [profile] Implicit Gram product 4: 3.703 seconds | RAM: 3.531 GiB
+    [profile] MLSVD implicit Gram compression mode 2: 30.3831089 seconds | RAM: 2.102 GiB
+    Compressing unfolding mode 3 (out-of-core)
+    [profile] External fiber sort: 1 runs | 1 workers | 76,879,419 entries per run | auxiliary memory budget: 46.694 GiB | 20 bytes per record
+    [profile] External fiber runs: 5.536 seconds
+    [profile] External fiber merge: 0.000 seconds | 0 rounds
+    [profile] Sorted fibers: RAM | 1.538 GB
+    [profile] Active unfolding rows: 0.142 seconds | RAM: 3.534 GiB
+    [profile] Implicit Gram product 1: 1.353 seconds | RAM: 3.557 GiB
+    [profile] Implicit Gram product 2: 1.403 seconds | RAM: 3.557 GiB
+    [profile] Implicit Gram product 3: 1.389 seconds | RAM: 3.557 GiB
+    [profile] Implicit Gram product 4: 1.382 seconds | RAM: 3.557 GiB
+    [profile] MLSVD implicit Gram compression mode 3: 11.3122921 seconds | RAM: 2.125 GiB
+    Computing sparse multilinear multiplication (out-of-core)
+    [profile] Reusing sorted fibers from unfolding mode 1
+    [profile] Sparse core: grouped matrix contraction (retained sorted fibers) | 1,657,008 entries per input block | compound ranks: 100 x 100 | rank tiles: 100 x 100 | auxiliary memory budget: 2.000 GiB
+    [profile] Sparse core contraction: 2.2%    [profile] Sparse core contraction: 4.3%    [profile] Sparse core contraction: 6.5%    [profile] Sparse core contraction: 8.6%    [profile] Sparse core contraction: 10.8%    [profile] Sparse core contraction: 12.9%    [profile] Sparse core contraction: 15.1%    [profile] Sparse core contraction: 17.2%    [profile] Sparse core contraction: 19.4%    [profile] Sparse core contraction: 21.6%    [profile] Sparse core contraction: 23.7%    [profile] Sparse core contraction: 25.9%    [profile] Sparse core contraction: 28.0%    [profile] Sparse core contraction: 30.2%    [profile] Sparse core contraction: 32.3%    [profile] Sparse core contraction: 34.5%    [profile] Sparse core contraction: 36.6%    [profile] Sparse core contraction: 38.8%    [profile] Sparse core contraction: 41.0%    [profile] Sparse core contraction: 43.1%    [profile] Sparse core contraction: 45.3%    [profile] Sparse core contraction: 47.4%    [profile] Sparse core contraction: 49.6%    [profile] Sparse core contraction: 51.7%    [profile] Sparse core contraction: 53.9%    [profile] Sparse core contraction: 56.0%    [profile] Sparse core contraction: 58.2%    [profile] Sparse core contraction: 60.3%    [profile] Sparse core contraction: 62.5%    [profile] Sparse core contraction: 64.7%    [profile] Sparse core contraction: 66.8%    [profile] Sparse core contraction: 69.0%    [profile] Sparse core contraction: 71.1%    [profile] Sparse core contraction: 73.3%    [profile] Sparse core contraction: 75.4%    [profile] Sparse core contraction: 77.6%    [profile] Sparse core contraction: 79.7%    [profile] Sparse core contraction: 81.9%    [profile] Sparse core contraction: 84.1%    [profile] Sparse core contraction: 86.2%    [profile] Sparse core contraction: 88.4%    [profile] Sparse core contraction: 90.5%    [profile] Sparse core contraction: 92.7%    [profile] Sparse core contraction: 94.8%    [profile] Sparse core contraction: 97.0%    [profile] Sparse core contraction: 99.1%    [profile] Sparse core contraction: 100.0%
+    [profile] MLSVD sparse multilinear multiplication (out-of-core): 11.172591 seconds | RAM: 0.725 GiB
+Total time to compute MLSVD: 94.479 seconds
+
+
+Core tensor shape = (100, 100, 100)
+Compressior error = 0.5116660067937574
+Unfoldings singular values = [array([348710.23871912, 173124.58925554, 143415.77239055, 139887.30445257,
+       126442.47510695, 116066.52057335, 114390.65877626, 101765.78629529,
+        93264.34639246,  92591.60735016,  88359.18428865,  84224.84019759,
+        79577.2542636 ,  79279.77918913,  76599.56331214,  75981.97817137,
+        70138.06583478,  66515.62535642,  65253.48385463,  64672.84494396,
+        62938.19099672,  62225.60069123,  61478.4327299 ,  61445.26094108,
+        59922.31152799,  57834.50896941,  56722.61784161,  55187.45874497,
+        54898.74339073,  53180.33165244,  50991.69868853,  50718.0099285 ,
+        50197.15164852,  49363.61022198,  48935.06459573,  48406.81820012,
+        48328.46290344,  47801.38738282,  47205.72114933,  47056.32139607,
+        46599.73562604,  45270.15277001,  45142.00806124,  44712.52479337,
+        44648.03135589,  44240.72179036,  43407.75101397,  42387.91577183,
+        41757.95571683,  41485.23030661,  41245.99711486,  40975.28556317,
+        40278.23368894,  39879.84453277,  38915.691357  ,  38719.28797329,
+        38376.96258942,  38202.01239888,  37777.71193867,  37517.36097453,
+        37454.0306504 ,  36978.30682243,  36573.67083145,  36335.86110194,
+        36081.747961  ,  35959.93560373,  35720.63974089,  34813.61276431,
+        34320.08431977,  34166.88052857,  33658.37824433,  33293.38174784,
+        33280.06533577,  32776.50732932,  32687.51783143,  31815.62049048,
+        30961.4248682 ,  30820.65192018,  30550.85448247,  30087.52317877,
+        30038.70284248,  29729.43508392,  29672.91463116,  29206.1947133 ,
+        28985.8290427 ,  28601.18849547,  28395.83737618,  28307.59362907,
+        27992.16155969,  27800.76450234,  27274.5963499 ,  26805.10142934,
+        26411.71332337,  26218.9193864 ,  25836.95795093,  25527.12075222,
+        25429.59581079,  24470.16665289,  24434.97117824,  23845.94980219]), array([354250.01130062, 172000.33521179, 138527.84821339, 124423.6029341 ,
+       116799.62422638, 115515.18506349, 112218.68138631, 106930.03787914,
+       104194.41624776, 103374.44595022,  96633.20369693,  91797.31384369,
+        89648.6399675 ,  86936.17600649,  85514.22543139,  84282.56951735,
+        81743.04175236,  76529.00394344,  70919.31163432,  69160.29975692,
+        66625.76511928,  64023.3965404 ,  63254.65832311,  62327.98946882,
+        61386.11013154,  60325.76684429,  58349.42773981,  57048.42792806,
+        56567.39334414,  56162.36236186,  55112.84659423,  53292.85447434,
+        51541.78702628,  49854.44241986,  49353.72151635,  48520.61651276,
+        47216.9259638 ,  46041.75071821,  45840.7449011 ,  45232.03734691,
+        44633.88748013,  44377.40244415,  44318.58135452,  43664.5363532 ,
+        43403.44138814,  43067.41936532,  42588.3554514 ,  42349.26429362,
+        42204.1077515 ,  41733.22365417,  41056.29732979,  40548.49994296,
+        40215.23440142,  39923.40791936,  37937.2920925 ,  37394.09733945,
+        37080.63307745,  36910.88185604,  36739.99637375,  36366.62071147,
+        36097.05031053,  36064.18744436,  35769.01442917,  35477.17673986,
+        35131.48553383,  35024.80481655,  34417.35930552,  34277.27223925,
+        33907.98392494,  33892.88038609,  33600.52871849,  33293.75890065,
+        32506.15267249,  32111.21054832,  31679.75009823,  31544.54809102,
+        30940.81417614,  30556.5647218 ,  30195.1337171 ,  29955.05342091,
+        29698.31270076,  29599.8680146 ,  29456.26511334,  29287.87759685,
+        29096.71364874,  28467.79799578,  28116.62244009,  27303.70904565,
+        26790.15069941,  26692.42470581,  26351.45053453,  26164.13287534,
+        26106.12264118,  25913.11338851,  25465.95152911,  25265.19623282,
+        25220.74737695,  25019.20535375,  24595.771878  ,  23689.65711277]), array([348700.51058763, 165929.53466614, 134510.01965071, 116014.07832604,
+       111497.72690502, 102639.2881881 , 101380.4754039 ,  88401.32874673,
+        88362.56737859,  84066.93959749,  83007.84104265,  76588.75564185,
+        75528.43195145,  75023.5128936 ,  74209.22212883,  71075.46226743,
+        70086.83837845,  69113.20910505,  67112.115508  ,  66039.60339143,
+        65640.83431756,  64151.55613091,  62343.78704269,  62193.23573179,
+        61152.64300699,  59909.81497041,  57819.15010535,  56417.87826485,
+        55115.94903226,  53018.08773078,  51684.419187  ,  51372.60850002,
+        49510.19574427,  49093.64707165,  46641.39263197,  45623.27756228,
+        45223.85890652,  44244.66426225,  43029.31004289,  42036.99981064,
+        41323.58868568,  41259.06890936,  40226.14932454,  40049.22734108,
+        39802.79105177,  39219.24603714,  38463.84342738,  38224.2189748 ,
+        37329.0383622 ,  37077.64725448,  36793.07339492,  36697.11674952,
+        36647.66973371,  36430.38024776,  36353.631665  ,  36210.90799668,
+        36087.01099658,  36030.63420111,  35492.32975143,  35407.29962936,
+        35258.07690489,  35158.76066126,  35132.35928076,  34995.37665993,
+        34883.24779977,  34404.79945687,  34291.61116277,  32982.83237464,
+        32835.10791835,  32676.11213924,  32526.30883412,  32160.73284862,
+        31989.20240844,  31866.94598214,  31695.77032611,  31512.30369673,
+        31456.58089849,  31078.2375771 ,  30730.98962018,  30426.11107676,
+        29913.37986822,  29864.42977883,  29742.94650886,  29570.95021824,
+        29422.9722314 ,  29106.16630488,  29024.8698603 ,  28583.37778973,
+        28437.79038158,  28234.24887552,  27720.64997838,  27618.89821163,
+        27158.76542173,  27020.48008551,  26592.91222395,  26358.52450811,
+        26157.20842027,  25800.67253367,  25597.77941666,  25413.46513078])] 
+
+
+Rank-25 | Trial 1/3 | Relative error = 0.6921725430560803 | Time = 0.108 seconds
+Rank-25 | Trial 2/3 | Relative error = 0.691073267489731 | Time = 0.085 seconds
+Rank-25 | Trial 3/3 | Relative error = 0.7078108760490956 | Time = 0.060 seconds
+Rank-50 | Trial 1/3 | Relative error = 0.6206482063979849 | Time = 0.137 seconds
+Rank-50 | Trial 2/3 | Relative error = 0.63032193345385 | Time = 0.126 seconds
+Rank-50 | Trial 3/3 | Relative error = 0.6240058227587573 | Time = 0.157 seconds
+Rank-75 | Trial 1/3 | Relative error = 0.5836498716585775 | Time = 0.356 seconds
+Rank-75 | Trial 2/3 | Relative error = 0.5870257973870446 | Time = 0.224 seconds
+Rank-75 | Trial 3/3 | Relative error = 0.5886489541858647 | Time = 0.325 seconds
+Rank-100 | Trial 1/3 | Relative error = 0.5631325629222247 | Time = 0.217 seconds
+Rank-100 | Trial 2/3 | Relative error = 0.5512368025584665 | Time = 0.351 seconds
+Rank-100 | Trial 3/3 | Relative error = 0.5559483506400013 | Time = 0.320 seconds
+Available RAM = 59.963 GiB
+
+
+Finished!

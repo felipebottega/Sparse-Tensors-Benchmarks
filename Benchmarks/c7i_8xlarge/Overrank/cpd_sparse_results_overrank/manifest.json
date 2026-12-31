@@ -1,0 +1,365 @@
+{
+  "protocol_revision": "linux-overrank-splatt-fit-4e-4-native-v3-auto-threads",
+  "profile": "overrank",
+  "family": "full_rank",
+  "cases": [
+    [
+      3,
+      80,
+      500,
+      10
+    ],
+    [
+      3,
+      80,
+      500,
+      20
+    ],
+    [
+      3,
+      80,
+      500,
+      40
+    ],
+    [
+      3,
+      80,
+      2000,
+      10
+    ],
+    [
+      3,
+      80,
+      2000,
+      20
+    ],
+    [
+      3,
+      80,
+      2000,
+      40
+    ],
+    [
+      3,
+      80,
+      8000,
+      10
+    ],
+    [
+      3,
+      80,
+      8000,
+      20
+    ],
+    [
+      3,
+      80,
+      8000,
+      40
+    ],
+    [
+      3,
+      80,
+      32000,
+      10
+    ],
+    [
+      3,
+      80,
+      32000,
+      20
+    ],
+    [
+      3,
+      80,
+      32000,
+      40
+    ],
+    [
+      4,
+      80,
+      500,
+      10
+    ],
+    [
+      4,
+      80,
+      500,
+      20
+    ],
+    [
+      4,
+      80,
+      500,
+      40
+    ],
+    [
+      4,
+      80,
+      2000,
+      10
+    ],
+    [
+      4,
+      80,
+      2000,
+      20
+    ],
+    [
+      4,
+      80,
+      2000,
+      40
+    ],
+    [
+      4,
+      80,
+      8000,
+      10
+    ],
+    [
+      4,
+      80,
+      8000,
+      20
+    ],
+    [
+      4,
+      80,
+      8000,
+      40
+    ],
+    [
+      4,
+      80,
+      32000,
+      10
+    ],
+    [
+      4,
+      80,
+      32000,
+      20
+    ],
+    [
+      4,
+      80,
+      32000,
+      40
+    ],
+    [
+      5,
+      80,
+      500,
+      10
+    ],
+    [
+      5,
+      80,
+      500,
+      20
+    ],
+    [
+      5,
+      80,
+      500,
+      40
+    ],
+    [
+      5,
+      80,
+      2000,
+      10
+    ],
+    [
+      5,
+      80,
+      2000,
+      20
+    ],
+    [
+      5,
+      80,
+      2000,
+      40
+    ],
+    [
+      5,
+      80,
+      8000,
+      10
+    ],
+    [
+      5,
+      80,
+      8000,
+      20
+    ],
+    [
+      5,
+      80,
+      8000,
+      40
+    ],
+    [
+      5,
+      80,
+      32000,
+      10
+    ],
+    [
+      5,
+      80,
+      32000,
+      20
+    ],
+    [
+      5,
+      80,
+      32000,
+      40
+    ]
+  ],
+  "trials": 15,
+  "solvers": [
+    "tensorfox_dgn",
+    "pytensorlab_cpd",
+    "pytensorlab_cpd_mlsvds",
+    "genten_cpals",
+    "splatt_cpals",
+    "tensorfox_dgn_min",
+    "tensorfox_dgn_smart",
+    "tensorfox_dgn_ttcpd",
+    "tensorfox_dgn_out_of_core"
+  ],
+  "R": 10,
+  "base_seed": 20261118,
+  "timeout_s": 10000,
+  "ram_limit_gib": 48.0,
+  "rss_sample_s": 0.05,
+  "thread_policy": "32 threads, no explicit OpenMP binding",
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "splatt_executable_sha256": "f46daf1b6fbf85343d6c8d800437b1fe5f944580b16c1eefaf88af3d432fab42",
+  "inherited_thread_env": {
+    "OMP_NUM_THREADS": "32",
+    "MKL_NUM_THREADS": "32",
+    "OPENBLAS_NUM_THREADS": "32",
+    "NUMEXPR_NUM_THREADS": null,
+    "VECLIB_MAXIMUM_THREADS": null,
+    "BLIS_NUM_THREADS": "32",
+    "KOKKOS_NUM_THREADS": "32",
+    "NUMBA_NUM_THREADS": "32",
+    "OMP_PROC_BIND": "false",
+    "OMP_PLACES": null,
+    "OMP_MAX_ACTIVE_LEVELS": "1"
+  },
+  "generator_max_nnz": 20000000,
+  "max_generation_attempts": 150,
+  "solver_max_n": {},
+  "versions": {
+    "TensorFox": "2.9.0",
+    "pygenten": "0.1.5",
+    "pytensorlab": "2025.12.0",
+    "splatt": "splatt v2.0.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "psutil": "7.2.2"
+  },
+  "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.43",
+  "python": "3.12.16 (main, Oct 26 2026, 11:37:43) [GCC 15.3.0]",
+  "processor": "",
+  "logical_cpus": 32,
+  "data_policy": "full tensor Frobenius / zeros known",
+  "memory_policy": "per-attempt sampled process-tree RSS including retained session state and warm-up if performed",
+  "execution_policy": "persistent Python process per solver and L; SPLATT CLI child per task; deterministic regenerated input",
+  "cpu_policy": "worker process_time plus reaped children CPU for solver/request",
+  "optimization_policy": "native solver stopping criteria; fit-improvement tolerance; local optimization tensor; original adaptive MLSVD search",
+  "fit_tolerance": 0.0004,
+  "tensorfox_small_cpd_threshold": 0,
+  "fit_policy": "native stopping rules preserved; no solver code modifications; fit tolerance passed via supported interfaces; pyTensorlab exact fit callback appended to native criteria after two completed iterations",
+  "solver_option_overrides": {
+    "pytensorlab_cpd": {
+      "fit_tolerance": 0.0004,
+      "stopping_criteria_protocol": "append",
+      "refinement": false
+    },
+    "pytensorlab_cpd_mlsvds": {
+      "compression": "mlsvds",
+      "refinement": false,
+      "fit_tolerance": 0.0004,
+      "stopping_criteria_protocol": "append"
+    },
+    "genten_cpals": {
+      "tol": 0.0004,
+      "fallback_on_error": {
+        "maxiters": 100,
+        "tol": 0.0004,
+        "full_gram": true,
+        "rank_def_solver": true,
+        "rcond": 1e-08,
+        "penalty": 1e-06
+      }
+    },
+    "splatt_cpals": {
+      "threads": 32,
+      "tol": 0.0004,
+      "empty_slices": "compact and restore",
+      "interface": "CLI text factors"
+    },
+    "tensorfox_dgn_smart": {
+      "initialization": "smart"
+    },
+    "tensorfox_dgn_ttcpd": {
+      "method": "ttcpd"
+    },
+    "tensorfox_dgn_out_of_core": {
+      "method": "dGN",
+      "input": "read-only .npy memmaps",
+      "out_of_core_tempdir": "native Linux temporary workspace",
+      "input_preparation": "outside solve timer"
+    },
+    "tensorfox_dgn_min": {
+      "start_svd_n_components": 4,
+      "step": 2,
+      "max_svd_n_components": "even ceiling of generating rank K",
+      "target": "genten_cpals same-case full Frobenius error"
+    }
+  },
+  "ram_limit_history": [
+    48.0
+  ],
+  "resume_policy": "skip ok and solver/configuration timeout or memory failures; retry other non-ok; atomic upsert"
+}
